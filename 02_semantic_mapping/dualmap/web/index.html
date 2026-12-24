@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 · DualMap 扫描工作台</title>
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#111b2c;--line:#29374b;--text:#edf3fa;--muted:#9eafc5;--green:#4ade80;--cyan:#22d3ee;--red:#ef4444}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Noto Sans CJK SC",sans-serif}button,input,select{font:inherit}select{background:#0a1423;color:var(--text);border:1px solid #42546e;border-radius:8px;padding:10px;max-width:260px}.map-manager{padding-top:0}.map-manager label{color:var(--muted)}button{min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#1b2a40;color:var(--text);cursor:pointer;transition:background .15s}button:hover{background:#2b405c}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:#177348;border-color:#288958}button.primary:hover{background:#21895a}button.danger{background:#a52232;border-color:#d44b59;font-weight:700}button.active{background:#176e83;border-color:var(--cyan)}input[type=text]{background:#0a1423;border:1px solid #42546e;color:var(--text);border-radius:8px;padding:10px;min-width:140px}header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:19px;font-weight:700;letter-spacing:.3px}.brand span{font-weight:400;color:var(--muted);margin-left:12px;font-size:14px}.connection{color:var(--green);font-size:13px}.toolbar{padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stage{padding:4px 10px;border:1px solid #37536b;background:#102639;border-radius:20px;color:#9ae6f4;font-size:13px}.divider{height:28px;width:1px;background:var(--line);margin:0 4px}.goal{display:flex;align-items:center;gap:8px;flex:1}.goal input{flex:1;max-width:340px}.goal label{white-space:nowrap;color:var(--muted)}main{height:calc(100vh - 390px);min-height:440px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px}.view{min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#0b111e;display:flex;flex-direction:column}.view.map{grid-row:1/3}.view-head{height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--panel);gap:8px}.view-head h2{font-size:14px;margin:0;font-weight:600;white-space:nowrap}.view-head small{font-size:12px;color:var(--muted)}.viewport{flex:1;min-height:0;position:relative}iframe{position:absolute;left:0;width:100%;height:100%;border:0;display:block}.camera-wrap{display:grid;place-items:center;background:#03070d}.camera-wrap img{width:100%;height:100%;object-fit:contain;position:absolute}.empty{color:var(--muted);font-size:13px}.view-head button{min-height:28px;padding:2px 8px;font-size:12px}.controls{padding:12px 20px;display:grid;grid-template-columns:230px 1fr 230px;gap:16px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center}.pad button{padding:0;touch-action:none;user-select:none}.pad .forward{grid-column:2}.pad .left{grid-row:2;grid-column:1}.pad .back{grid-row:2;grid-column:2}.pad .right{grid-row:2;grid-column:3}.status-title{color:var(--green);font-size:16px;font-weight:600}.stats{display:flex;gap:18px;margin:6px 0;color:var(--muted);font-size:13px}.stats b{color:var(--text);font-variant-numeric:tabular-nums}.help{font-size:12px;color:var(--muted)}.kbd{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#101a2a}.kbd:focus-within{border-color:var(--cyan)}.kbd button{width:100%;margin-bottom:5px}.error{color:#fda4af;min-height:20px;font-size:13px}.footer{padding:0 20px 10px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px}.camera-badge{position:absolute;bottom:8px;left:10px;background:#08101bcc;padding:3px 8px;border-radius:4px;font-size:12px;color:#c4d3e7}.legend{font-size:12px;color:var(--muted);padding:5px 12px;background:var(--panel);flex-shrink:0}.legend span{margin-right:12px}.wide main{grid-template-columns:1fr;grid-template-rows:1fr}.wide .view{display:none}.wide .view.expanded{display:flex;grid-row:auto}a{color:#7dd3fc}@media(max-width:1000px){header{padding:10px 12px}.brand span{display:none}.toolbar{padding:10px 12px}main{padding:0 12px;height:570px}.controls{grid-template-columns:190px 1fr;padding:12px}.kbd{grid-column:1/3}.goal{flex-basis:100%}.footer{padding:0 12px 10px}}@media(max-width:760px){main{display:flex;flex-direction:column;height:auto;min-height:0}.view{height:290px;flex:none}.view.map{height:360px}.controls{grid-template-columns:1fr}.kbd{grid-column:auto}.stats{gap:10px;flex-wrap:wrap}.goal{flex-wrap:wrap}.goal input{max-width:none}.connection{font-size:12px}header{align-items:flex-start}.footer{display:block}.divider{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.settings-panel[hidden]{display:none}.settings-panel{position:fixed;z-index:400;right:12px;top:65px;bottom:12px;width:min(390px,calc(100vw - 24px));overflow-y:auto;background:var(--panel);border:1px solid #42546e;border-radius:12px;box-shadow:0 12px 48px #0009;padding:16px}.settings-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-16px;background:var(--panel);padding:12px 0;z-index:1}.settings-header h2{font-size:17px;margin:0}.settings-panel h3{font-size:15px;margin:18px 0 4px}.settings-panel p{color:var(--muted);font-size:13px;margin:4px 0 12px}.setting-row{margin:14px 0}.setting-row label{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}.setting-row output{color:#a5e8f5;font-variant-numeric:tabular-nums}.setting-row input[type=range]{width:100%;accent-color:var(--cyan);min-height:28px;cursor:pointer}.setting-row input[type=number]{width:100%;padding:8px;border:1px solid #42546e;border-radius:6px;background:#0a1423;color:var(--text)}.setting-row select{width:100%;max-width:none}.setting-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.setting-checks label{display:flex;align-items:center;gap:8px;min-height:38px}.setting-checks input{accent-color:var(--cyan);width:17px;height:17px}.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.settings-status{min-height:24px;color:#9ae6f4;font-size:13px}.settings-panel hr{border:0;border-top:1px solid var(--line);margin:18px 0}.settings-panel :focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.settings-summary{color:var(--muted);font-size:12px;margin-top:10px}.settings-panel .warning{color:#fcd78b}.setting-presets button{padding:6px 10px;font-size:13px}
+</style></head><body>
+<header><div class="brand">Go2 <span>/</span> DualMap <span>扫描工作台</span></div><div id="connection" class="connection" role="status">连接仿真中…</div></header>
+<section class="toolbar" aria-label="扫描与导航操作">
+<span id="stage" class="stage">01 准备扫描</span><button id="scan" class="primary" data-command="scan">开始扫描</button><button id="pause" data-command="pause">暂停扫描</button><button id="save" data-command="save">保存快照</button><div class="divider"></div>
+<form class="goal" id="goal-form"><label for="goal">导航目标</label><input type="text" id="goal" value="去椅子旁" placeholder="去沙发旁 / a place to sit" autocomplete="off"><button id="go" class="primary" type="submit">规划并前往</button></form><button class="danger" id="stop" data-command="stop">停止机器人 · Esc</button>
+</section>
+<section class="toolbar map-manager" aria-label="地图管理">
+<label for="map-name">新地图名称</label><input id="map-name" type="text" maxlength="64" placeholder="例如：客厅第二次扫描"><button id="new-map">新建地图</button>
+<label for="saved-maps">历史地图</label><select id="saved-maps" aria-label="选择已保存地图"><option value="">暂无已保存地图</option></select><button id="load-map">加载地图</button><span id="map-name-label" class="help"></span>
+</section>
+<main id="views">
+<section class="view map" id="map-view"><div class="view-head"><h2>01 / 三维语义地图</h2><div><button id="open-settings" type="button" aria-controls="map-settings" aria-expanded="false">参数</button> <small id="map-label">等待开始扫描</small> <button type="button" data-expand="map-view" aria-label="放大语义地图">放大</button></div></div><div class="viewport"><iframe id="map-frame" title="三维语义地图" allow="fullscreen"></iframe></div><div class="legend"><span>已观测 RGB-D 轮廓</span><span>物体类别 + 实例编号</span><span>橙色：执行路径</span></div></section>
+<section class="view" id="physics-view"><div class="view-head"><h2>02 / Go2 仿真物理世界</h2><div><label><input id="overlay" type="checkbox" checked> 语义叠加</label> <button type="button" data-expand="physics-view" aria-label="放大物理世界">放大</button></div></div><div class="viewport"><iframe id="physics-frame" title="Go2 仿真物理世界" allow="fullscreen"></iframe></div></section>
+<section class="view" id="camera-view"><div class="view-head"><h2>03 / 机器人实时 RGB</h2><div><button type="button" data-expand="camera-view" aria-label="放大摄像头画面">放大</button></div></div><div class="viewport camera-wrap"><span class="empty">等待机器人相机…</span><img id="camera" alt="Go2 前置相机实时画面"><span id="camera-badge" class="camera-badge">实时 RGB · 等待相机</span></div></section>
+</main>
+<section class="controls" aria-label="机器人遥控">
+<div class="pad"><button class="forward" data-drive="0.13,0" aria-label="按住前进">W 前进</button><button class="left" data-drive="0,0.30" aria-label="按住左转">A 左转</button><button class="back" data-drive="-0.09,0" aria-label="按住后退">S 后退</button><button class="right" data-drive="0,-0.30" aria-label="按住右转">D 右转</button></div>
+<div><div id="status" class="status-title" role="status">等待 Go2 和相机就绪</div><div class="stats"><span>关键帧 <b id="frames">0</b></span><span>语义对象 <b id="objects">0</b></span><span>轮廓点 <b id="points">0</b></span><span>速度 <b id="velocity">0.00</b> m/s</span></div><div id="error" class="error" role="alert"></div><div class="help">按住方向按钮移动，松开即停。绕行并转向观察，扫描时持续更新；保存快照不结束建图，稳定全局对象出现后即可查询导航。</div></div>
+<div class="kbd"><button id="keyboard" type="button">点击启用 WASD 键盘遥控</button><div class="help">保持此处焦点，W/S 前后，A/D 转向；Esc 停止。保存快照不结束建图，已加载地图可继续增量扫描。</div></div>
+</section>
+<footer class="footer"><span>位姿来源：仿真器 · 原生在线更新 / 版本快照 · 新建地图独立</span><span id="session">独立仿真会话</span></footer>
+
+<aside id="map-settings" class="settings-panel" aria-label="三维语义地图参数" hidden>
+<div class="settings-header"><h2>三维语义地图参数</h2><button id="close-settings" type="button" aria-label="关闭地图参数">关闭</button></div>
+<h3>显示参数 · 立即生效</h3><p>只调整左侧地图的显示，不改变保存的地图、语义识别或导航障碍数据。</p>
+<div id="display-controls"></div><div id="display-checks" class="setting-checks"></div>
+<div class="settings-actions"><button id="reset-display" type="button">恢复显示默认值</button></div>
+<div id="display-status" class="settings-status" role="status">正在读取参数…</div>
+<div id="render-summary" class="settings-summary"></div><hr>
+<h3>新地图参数 · 下次新建生效</h3><p>调整 RGB-D 轮廓融合。体素和步长越小，通常越细，也会增加计算与内存开销。</p>
+<div class="settings-actions setting-presets" aria-label="建图预设"><button data-preset="fast" type="button">流畅</button><button data-preset="balanced" type="button">均衡</button><button data-preset="fine" type="button">精细</button></div>
+<div id="mapping-controls"></div>
+<div class="settings-actions"><button id="apply-mapping" class="primary" type="button">保存新地图参数</button><button id="reset-mapping" type="button">恢复建图默认值</button></div>
+<div id="mapping-status" class="settings-status" role="status"></div><p class="warning">保存参数后，请点击“新建地图”。当前地图与旧地图不会重新采样；放大显示点也不会增加实际细节。</p>
+<div id="active-mapping" class="settings-summary"></div>
+</aside>
+<script>
+const $=s=>document.querySelector(s),keys=new Set();let drive=null,keyboard=false,online=false,lastCommand=0;
+$('#map-frame').src=`http://${location.hostname}:18880/?hideViserLogo&dualmapEmbed=1`;
+$('#physics-frame').src=`http://${location.hostname}:18881/?hideViserLogo&dualmapEmbed=1`;
+const stateNames={waiting_for_inputs:'准备就绪，点击开始扫描',ready:'准备就绪',mapping:'正在扫描建图',scan:'正在启动扫描',pause:'扫描已暂停',scan_paused:'扫描已暂停',map_saved:'地图已保存，可继续更新',new_map_ready:'新地图已建立，点击开始扫描',creating_map:'正在新建独立地图',loading_map:'正在加载地图',switching_map:'正在切换地图',map_reloaded:'地图已载入',planning:'正在匹配目标并规划',finalizing_map:'正在保存地图快照',saving_snapshot:'正在保存快照，保留在线跟踪',snapshot_saved:'快照已保存，可继续扫描或导航',no_semantic_objects:'尚无稳定全局对象，请继续扫描',navigation_unavailable:'暂无可达路径，可继续扫描后重试',target_invalidated:'当前目标失效，机器人已停止',waiting_for_path:'正在查询目标与规划',path_ready:'路径已生成',following:'机器人正在前往目标',aligning_target:'正在面向目标',arrived:'已到达目标附近',user_stop:'机器人已停止',teleop:'手动移动中',teleop_expired:'手动移动已结束',footprint_stop:'机身通路受阻，已停车',depth_stop:'前方过近或深度过期，已停车',waiting_for_fresh_visual_pose:'等待仿真位姿',execution_path_unavailable:'暂未找到安全通路，请查看提示',finish_scan_first:'请先保存地图 / 暂停',idle:'准备就绪',save:'正在保存地图'};
+async function command(value){lastCommand=Date.now();try{const r=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:value})});if(!r.ok)throw Error('请求失败');}catch(e){$('#error').textContent='控制连接中断，机器人将按超时保护停车。';online=false;}}
+function release(){const active=drive||keys.size;drive=null;keys.clear();document.querySelectorAll('[data-drive]').forEach(b=>b.classList.remove('active'));if(active)command('stop');}
+document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>{release();command(b.dataset.command)});
+$('#goal-form').onsubmit=e=>{e.preventDefault();release();command('go:'+$('#goal').value.trim())};
+$('#new-map').onclick=()=>{release();command('new:'+$('#map-name').value.trim())};
+$('#load-map').onclick=()=>{const id=$('#saved-maps').value;if(id){release();command('load:'+id)}};
+$('#overlay').onchange=e=>command('overlay:'+(e.target.checked?'on':'off'));
+document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{const expanded=document.body.classList.contains('wide')&&$('#'+b.dataset.expand).classList.contains('expanded');document.body.classList.toggle('wide',!expanded);document.querySelectorAll('.view').forEach(v=>v.classList.toggle('expanded',!expanded&&v.id===b.dataset.expand));document.querySelectorAll('[data-expand]').forEach(x=>x.textContent=expanded?'放大':'恢复')});
+document.querySelectorAll('[data-drive]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(!online)return;b.setPointerCapture(e.pointerId);keys.clear();drive=b.dataset.drive;b.classList.add('active');command('drive:'+drive)};b.onpointerup=release;b.onpointercancel=release;b.onlostpointercapture=release;b.oncontextmenu=e=>e.preventDefault()});
+$('#keyboard').onclick=()=>{keyboard=true;$('#keyboard').textContent='键盘遥控已启用 · WASD';$('#keyboard').focus()};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();release();command('stop');return}if(!keyboard||!online||!$('#map-settings').hidden||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase();if('wasd'.includes(k)&&k.length===1){e.preventDefault();keys.add(k)}});
+window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(!keys.size&&!drive)releaseMovement()});
+function releaseMovement(){if(keyboard&&lastKeyboardDrive){lastKeyboardDrive=false;command('stop')}}let lastKeyboardDrive=false;
+window.addEventListener('blur',()=>{release();lastKeyboardDrive=false});document.addEventListener('visibilitychange',()=>{if(document.hidden){release();lastKeyboardDrive=false}});
+setInterval(()=>{if(!online)return;let value=drive;if(!value&&keys.size){const v=(keys.has('w')?.13:0)-(keys.has('s')?.09:0),w=(keys.has('a')?.30:0)-(keys.has('d')?.30:0);value=`${v},${w}`;lastKeyboardDrive=true}if(value)command('drive:'+value)},120);
+
+const tuningFields={
+ display:[
+  {key:'point_size',label:'点大小',min:.4,max:10,step:.1,factor:100,unit:'cm'},
+  {key:'point_shape',label:'点形状',options:[['circle','圆点'],['square','方点']]},
+  {key:'max_points',label:'显示点数上限',min:2,max:100,step:1,factor:.0001,unit:'万点'},
+  {key:'min_height',label:'最低显示高度',min:-.5,max:3,step:.05,unit:'m'},
+  {key:'max_height',label:'最高显示高度',min:-.4,max:4,step:.05,unit:'m'},
+  {key:'label_scale',label:'标签字号比例',min:.5,max:1.6,step:.1,unit:'倍'}
+ ],
+ mapping:[
+  {key:'voxel',label:'轮廓融合体素',min:.5,max:8,step:.5,factor:100,unit:'cm'},
+  {key:'stride',label:'深度采样步长',min:1,max:8,step:1,unit:'像素'},
+  {key:'limit',label:'建图点数上限',min:10,max:200,step:10,factor:.0001,unit:'万点'}
+ ]
+};
+let tuningReady=false,tuningDefaults=null,displayTimer=null,displayDirty=false,mappingDirty=false,displaySaving=false,displaySaveAgain=false,lastSettingsRevision=-1;
+const displaySwitches={labels:'语义标签',grid:'地面网格',trajectory:'行走轨迹',path:'规划路径'};
+function updateTuningOutput(input,field){const output=document.getElementById(input.id+'-value');if(output)output.textContent=`${Number(Number(input.value).toFixed(2))} ${field.unit||''}`}
+for(const [group,fields] of Object.entries(tuningFields))for(const field of fields){
+ const row=document.createElement('div');row.className='setting-row';const id=`tuning-${group}-${field.key}`;
+ const label=document.createElement('label');label.htmlFor=id;label.textContent=field.label;row.append(label);
+ let input;
+ if(field.options){input=document.createElement('select');for(const [value,text] of field.options){const option=document.createElement('option');option.value=value;option.textContent=text;input.append(option)}}
+ else{input=document.createElement('input');input.type='range';input.min=field.min;input.max=field.max;input.step=field.step;const output=document.createElement('output');output.id=id+'-value';output.htmlFor=id;label.append(output)}
+ input.id=id;input.dataset[group]=field.key;input.disabled=true;
+ input.addEventListener('input',()=>{updateTuningOutput(input,field);if(group==='display'){displayDirty=true;$('#display-status').textContent='正在应用显示参数…';clearTimeout(displayTimer);displayTimer=setTimeout(saveDisplay,250)}else{mappingDirty=true;$('#mapping-status').textContent='尚未保存 · 保存后用于下次新建地图'}});
+ row.append(input);document.getElementById(group+'-controls').append(row);
+}
+for(const [key,text] of Object.entries(displaySwitches)){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.dataset.display=key;input.id='tuning-display-'+key;input.disabled=true;label.append(input,document.createTextNode(text));$('#display-checks').append(label);input.onchange=()=>{displayDirty=true;saveDisplay()}}
+function fillTuning(group,values){for(const field of tuningFields[group]){const input=document.getElementById(`tuning-${group}-${field.key}`);input.value=field.options?values[field.key]:Number((values[field.key]*(field.factor||1)).toFixed(4));updateTuningOutput(input,field)}if(group==='display')for(const key of Object.keys(displaySwitches))document.getElementById('tuning-display-'+key).checked=values[key]}
+function readTuning(group){const values={};for(const field of tuningFields[group]){const input=document.getElementById(`tuning-${group}-${field.key}`);values[field.key]=field.options?input.value:Number((Number(input.value)/(field.factor||1)).toFixed(6))}if(group==='display')for(const key of Object.keys(displaySwitches))values[key]=document.getElementById('tuning-display-'+key).checked;return values}
+async function postTuning(patch){const response=await fetch('/api/map-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(patch)});const data=await response.json();if(!response.ok)throw Error(data.error||'保存失败');return data}
+async function saveDisplay(){if(!tuningReady)return;if(displaySaving){displaySaveAgain=true;return}displaySaving=true;const values=readTuning('display');try{await postTuning({display:values});displayDirty=JSON.stringify(values)!==JSON.stringify(readTuning('display'));$('#display-status').textContent=displayDirty?'正在应用显示参数…':'显示参数已生效并保存'}catch(e){$('#display-status').textContent=e.message}finally{displaySaving=false;if(displaySaveAgain){displaySaveAgain=false;saveDisplay()}}}
+function closeTuning(){ $('#map-settings').hidden=true;$('#open-settings').setAttribute('aria-expanded','false');$('#open-settings').focus() }
+$('#open-settings').onclick=()=>{release();$('#map-settings').hidden=false;$('#open-settings').setAttribute('aria-expanded','true');$('#close-settings').focus()};$('#close-settings').onclick=closeTuning;
+$('#map-settings').addEventListener('keydown',e=>{if(e.key==='Escape')closeTuning()});
+$('#reset-display').onclick=()=>{if(!tuningReady)return;fillTuning('display',tuningDefaults.display);displayDirty=true;saveDisplay()};
+$('#apply-mapping').onclick=async()=>{if(!tuningReady)return;const button=$('#apply-mapping'),values=readTuning('mapping');button.disabled=true;try{await postTuning({mapping:values});mappingDirty=JSON.stringify(values)!==JSON.stringify(readTuning('mapping'));$('#mapping-status').textContent=mappingDirty?'有新的修改尚未保存':'已保存 · 点击“新建地图”后生效'}catch(e){$('#mapping-status').textContent=e.message}finally{button.disabled=false}};
+$('#reset-mapping').onclick=()=>{if(!tuningReady)return;fillTuning('mapping',tuningDefaults.mapping);mappingDirty=true;$('#mapping-status').textContent='已恢复默认值 · 请点击保存新地图参数'};
+const mappingPresets={fast:{voxel:.045,stride:4,limit:300000},balanced:{voxel:.02,stride:2,limit:600000},fine:{voxel:.01,stride:1,limit:1200000}};
+document.querySelectorAll('[data-preset]').forEach(button=>button.onclick=()=>{if(!tuningReady)return;fillTuning('mapping',mappingPresets[button.dataset.preset]);mappingDirty=true;$('#mapping-status').textContent='已选择'+button.textContent+'预设 · 请点击保存新地图参数'});
+function receiveTuning(d){if(!d.map_settings)return;if(!tuningReady){tuningDefaults=d.settings_defaults;fillTuning('display',d.map_settings.display);fillTuning('mapping',d.map_settings.mapping);document.querySelectorAll('[data-display],[data-mapping]').forEach(input=>input.disabled=false);tuningReady=true;$('#display-status').textContent='调整后自动应用并保存';$('#mapping-status').textContent='当前保存的参数用于下次新建地图'}else if(d.settings_revision!==lastSettingsRevision){if(!displayDirty&&!displaySaving)fillTuning('display',d.map_settings.display);if(!mappingDirty)fillTuning('mapping',d.map_settings.mapping)}lastSettingsRevision=d.settings_revision;$('#render-summary').textContent=`实际显示 ${(d.rendered_points||0).toLocaleString()} / ${(d.geometry_points||0).toLocaleString()} 点`;const m=d.mapper||{};$('#active-mapping').textContent=`当前地图：${Number(((m.geometry_voxel_m||.02)*100).toFixed(1))} cm 体素 · 步长 ${m.geometry_stride||'—'} · 上限 ${Math.round((m.geometry_limit||600000)/10000)} 万点`}
+
+let mapsSignature='';
+async function poll(){try{
+ const r=await fetch('/api/state');if(!r.ok)throw Error();const d=await r.json(),c=d.control||{},m=d.mapper||{};
+ receiveTuning(d);
+ online=!!c.valid;$('#overlay').checked=d.overlay_visible!==false;
+ $('#connection').textContent=online?'Go2 / 相机已连接':'等待仿真连接';$('#connection').style.color=online?'var(--green)':'#fbbf24';
+ $('#frames').textContent=m.frames||0;$('#objects').textContent=(m.global_objects||0)+(m.local_objects||0);$('#points').textContent=(d.geometry_points||0).toLocaleString();$('#velocity').textContent=(c.command?.[0]||0).toFixed(2);
+ const busy=!!d.map_pending||!!m.transitioning||['saving_snapshot','finalizing_map','creating_map','loading_map','planning'].includes(m.state);
+ let reason=c.state;if(busy||c.mode==='idle'&&['ready','scan','pause','save','teleop_expired','switching_map','idle'].includes(reason))reason=m.state||reason;
+ $('#status').textContent=stateNames[reason]||reason||'等待启动';
+ $('#stage').textContent=m.scanning?(m.dirty?'在线更新 · 有未保存改动':'在线更新'):(m.saved?(m.dirty?'已暂停 · 有未保存改动':'已保存 · 可继续增量扫描'):'准备 / 暂停扫描');
+ $('#map-label').textContent=m.frames?`${m.frames} 帧 · ${Number(((m.geometry_voxel_m||.02)*100).toFixed(1))} cm 体素`:'空地图 · 等待开始扫描';
+ $('#camera-badge').textContent=`实时 RGB · ${d.camera?.average_hz?.toFixed(1)||'—'} 帧/秒`;
+ $('#scan').disabled=!!m.scanning||!online||busy;$('#scan').textContent=m.frames?'继续增量扫描':'开始扫描';
+ $('#pause').disabled=!m.scanning||busy;$('#save').disabled=!m.frames||!m.dirty||busy;$('#go').disabled=!(m.global_objects>0)||!online||busy;
+ $('#new-map').disabled=busy||!online;$('#load-map').disabled=busy||!online||!$('#saved-maps').value;
+ $('#error').textContent=d.error||m.query_error||(m.state?.startsWith('error:')?m.state:'');$('#session').textContent='会话 '+d.run;
+ const maps=(d.maps||[]).filter(x=>x.saved),signature=JSON.stringify(maps);
+ if(signature!==mapsSignature){const selected=$('#saved-maps').value;$('#saved-maps').replaceChildren();for(const item of maps){const option=document.createElement('option');option.value=item.id;option.textContent=`${item.name} · ${item.objects} 个对象`;$('#saved-maps').append(option)}if(maps.some(x=>x.id===selected))$('#saved-maps').value=selected;else if(maps.some(x=>x.id===m.map_id))$('#saved-maps').value=m.map_id;mapsSignature=signature}
+ $('#map-name-label').textContent='当前：'+((d.maps||[]).find(x=>x.id===m.map_id)?.name||m.map_id||d.run);
+ document.querySelectorAll('[data-drive]').forEach(b=>b.disabled=!online||busy);
+}catch(e){online=false;$('#connection').textContent='连接已中断';$('#status').textContent='等待连接恢复。'}setTimeout(poll,500)}poll();
+function startCamera(){if(!document.hidden)$('#camera').src='/camera.mjpg?t='+Date.now()}
+$('#camera').onerror=()=>setTimeout(startCamera,1500);document.addEventListener('visibilitychange',()=>{if(document.hidden)$('#camera').removeAttribute('src');else startCamera()});startCamera();
+</script></body></html>

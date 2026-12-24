@@ -1,0 +1,26 @@
+{
+  "algorithm": "sha256",
+  "sha256": {
+    "config/appearance.json": "e063d50f46ee4cbe3bcedeb98940dd20e1290a88621730f377e36a563a9ab8f2",
+    "config/cameras.json": "ac5d269330061b839bfb9fe31b045f29d942abc29216ad798cddba66a10aad7e",
+    "config/components.json": "bc242e2fd432b7a1327b64827e1af04ecd7f3f76fecd5c4d71afdfafe366ff7b",
+    "config/dimensions.json": "2347e86f4ac7dee49a225c3afafaf2f69c71e73e3e3396194a15d06bd251e7c7",
+    "config/doors.json": "56fbbfad39b3da95c9a2fa7fcc97cb6a09f0990535c2b2db98339ba05c30b52e",
+    "config/initial_state.json": "da9d3130373e2c7d7568fb76d18050884877c641a126ccd3a9f30f619f8fca28",
+    "config/objects.json": "b0ba89b5f24f987ecab72749fe65585e8be13f81a9654fb15b7cc4c42659df79",
+    "config/physics.json": "7c0061b55fa7b8a1a6960e6bf129826f1f122dd1b81eae08464b3dfdff560433",
+    "launch.sh": "04807ceaa4718a682007d3f1fa4efc137c9fd1a594149b6f589e3679fad5e559",
+    "manifest.json": "17e8c95cebf79878e78f298dd25581061d20fcb0bbcc78d3afe1c23584e06b65",
+    "requirements-runtime.txt": "a844c5f42c28092fdc9e0c5dfdf3ae5882f24a995c0253ebec387094a208da9a",
+    "scripts/blender_door_controls.py": "dcef29a455ead7f987bebc3deba446145a2fed6df2a1fd5ed51d20f43ae3ae9f",
+    "scripts/build_doors_blender.py": "20f3b9361613b041c05779f332c1e86611621e314142dfb2a559c76dec6dd6bc",
+    "scripts/build_doors_usd.py": "35d5d958055bd25fdfe4a67023dd8102fa1a286cc4a4def35c21f7b37abc86cc",
+    "scripts/door_controller.py": "6493c2c0872f8161f22605d293ec9aa0109510448c4afc236fe61bfccf5bf82c",
+    "scripts/door_geometry.py": "3ef4859e996f25228252688173216143ede8b20e029938622ed406f421a191c1",
+    "scripts/open_scene.py": "7c950d012d10ae9185e5bc2b6186799f8555de9efba5263cb6bab7e1f9029cd4",
+    "scripts/room706.py": "2f4f6067ec761447ca77c0289921e5dcee11899e56e4023ec9ddec190a63676b",
+    "scripts/validate_doors.py": "88577d37b4495b7e108a7d2da3ce7db68873f29a70fa7d89379bb38f32d937cd",
+    "scripts/validate_scene.py": "01d6813f96b99120ab90769e58c2321bc4c199fbe8f7c6fb8025551744c87869",
+    "scripts/verify_package.py": "8f212f49bc8113d18bb761f8205e78f396637b9659505fe13d617b32cbd551a1"
+  }
+}

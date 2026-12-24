@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "units": "m",
+  "stored_to_room_compass_rotation": [
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "compass_note": "Door wall = South. Labels are room-relative, not a geographic survey.",
+  "calibration_constraints": {
+    "central_table_each": {
+      "length_m": 1.4,
+      "depth_m": 0.745,
+      "top_height_m": 0.8,
+      "status": "user measured"
+    },
+    "main_straight_wall_sections": {
+      "south_m": 8.1,
+      "east_m": 7.61,
+      "north_m": 7.91,
+      "west_m": 6.61,
+      "north_status": "approximately measured",
+      "interpretation": "Exposed straight sections between corner projections"
+    },
+    "door_clear_widths": {
+      "single_m": 0.975,
+      "double_m": 1.68,
+      "status": "user measured inner-frame clear width"
+    },
+    "south_west_corner_longitudinal_depth_m": {
+      "value": 0.79,
+      "status": "user measured"
+    }
+  },
+  "remaining_estimates": {
+    "ceiling_height_m": {
+      "value": 3.949017097977373,
+      "status": "point-fitted; not measured"
+    },
+    "door_clear_height_m": {
+      "value": 2.114065323696731,
+      "status": "estimated; not measured"
+    },
+    "hidden_furniture_geometry": "Simplified proxy geometry; cupboard backs, internal structure and occluded surfaces are not measured."
+  },
+  "independent_validation": {
+    "south_north_net_distance": {
+      "model_m": 8.48074358648964,
+      "site_approx_m": 8.49,
+      "relative_difference_percent": -0.10902724982757572,
+      "status": "Independent field check, not applied as a fitting constraint; approximate measurement precision unspecified."
+    }
+  },
+  "room_footprint_stored_xy_m": [
+    [
+      4.423461555907005,
+      -3.655564416732482
+    ],
+    [
+      3.5961115062322415,
+      -3.655564416732482
+    ],
+    [
+      3.5961115062322415,
+      -4.736305641533541
+    ],
+    [
+      -4.313888493767759,
+      -4.736305641533541
+    ],
+    [
+      -4.313888493767759,
+      -3.865564416732482
+    ],
+    [
+      -4.604666834126968,
+      -3.865564416732482
+    ],
+    [
+      -4.604666834126968,
+      3.7444355832675185
+    ],
+    [
+      3.4953331658730313,
+      3.7444355832675185
+    ],
+    [
+      3.4953331658730313,
+      2.9544355832675184
+    ],
+    [
+      4.423461555907005,
+      2.9544355832675184
+    ]
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "surface_z": 0.099,
+  "cube_edge_m": 0.04,
+  "cube_mass_kg": 0.03,
+  "hover_m": 0.16,
+  "clearance_z_m": 0.29,
+  "detection_error_m": 0.019,
+  "position_tolerance_m": 0.009,
+  "orientation_tolerance_deg": 6,
+  "min_jacobian_sigma": 0.012,
+  "camera_fps": 5,
+  "home_rad": [
+    -0.12,
+    -0.07,
+    0.11,
+    1.66,
+    0.01,
+    -0.01,
+    1.28
+  ],
+  "targets": {
+    "red": {
+      "color": [
+        0.95,
+        0.14,
+        0.18
+      ],
+      "pick_xy": [
+        0.31,
+        -0.15
+      ],
+      "drop_xy": [
+        0.452,
+        -0.15
+      ],
+      "yaw_rad": 3.141592653589793
+    },
+    "green": {
+      "color": [
+        0.06,
+        0.78,
+        0.32
+      ],
+      "pick_xy": [
+        0.31,
+        0
+      ],
+      "drop_xy": [
+        0.452,
+        0
+      ],
+      "yaw_rad": 3.141592653589793
+    },
+    "blue": {
+      "color": [
+        0.12,
+        0.42,
+        1.0
+      ],
+      "pick_xy": [
+        0.31,
+        0.15
+      ],
+      "drop_xy": [
+        0.452,
+        0.15
+      ],
+      "yaw_rad": 3.141592653589793
+    }
+  }
+}

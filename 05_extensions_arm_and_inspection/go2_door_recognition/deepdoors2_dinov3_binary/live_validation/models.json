@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "d435i-full",
+    "name": "D435i 室内 · 全图",
+    "input": "full",
+    "kind": "frozen_binary",
+    "weights": "results/d435i_indoor_binary_01/best_binary_head.pt",
+    "validation_threshold_file": "results/d435i_indoor_binary_01/threshold_validation_01/selection.json"
+  },
+  {
+    "slug": "d435i-roi",
+    "name": "D435i 室内 · ROI 裁剪",
+    "input": "roi",
+    "kind": "frozen_binary",
+    "weights": "results/d435i_indoor_roi_binary_01/best_roi_binary_head.pt",
+    "threshold": 0.3306462349939767
+  },
+  {
+    "slug": "d435i-mixed-roi-hard",
+    "name": "D435i 室内外 · ROI 困难样本",
+    "input": "roi",
+    "kind": "frozen_binary",
+    "weights": "results/d435i_mixed_roi_hard_01/best_roi_binary_head.pt",
+    "threshold": 0.49488535018920576
+  },
+  {
+    "slug": "deepdoors2",
+    "name": "DeepDoors2 官方数据 · 全图",
+    "input": "full",
+    "kind": "official_full",
+    "weights": "results/official_rgb_dinov3_01/best_model.pt",
+    "threshold": 0.5
+  }
+]

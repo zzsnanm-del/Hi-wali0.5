@@ -1,0 +1,13 @@
+{
+  "normal": {
+    "normalized_mae": 0.7125914692878723,
+    "joints_mae": 0.13594672083854675,
+    "gripper_mae": 0.022716492414474487
+  },
+  "misaligned_images": {
+    "normalized_mae": 0.7128612399101257,
+    "joints_mae": 0.1357785314321518,
+    "gripper_mae": 0.02270204946398735
+  },
+  "fresh_process_diff": 0.0
+}

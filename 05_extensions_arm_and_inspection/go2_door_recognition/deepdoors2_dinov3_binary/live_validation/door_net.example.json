@@ -1,0 +1,12 @@
+{
+  "_comment": "RFC 5737 documentation IPv4 template for live_validation/door_net.py. Copy to door_net.json locally and replace with real campus/overlay addresses; never commit private addresses or TLS keys.",
+  "campus": {
+    "robot": "192.0.2.10",
+    "server": "192.0.2.20"
+  },
+  "tailscale": {
+    "robot": "198.51.100.10",
+    "server": "198.51.100.20"
+  },
+  "retry_seconds": 30
+}

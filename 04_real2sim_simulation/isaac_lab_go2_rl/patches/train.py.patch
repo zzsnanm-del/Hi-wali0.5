@@ -1,0 +1,39 @@
+--- a/scripts/rsl_rl/train.py
++++ b/scripts/rsl_rl/train.py
+@@ -9,7 +9,7 @@
+ 
+ import argparse
+ import sys
+-
++from pathlib import Path
+ from isaaclab.app import AppLauncher
+ 
+ # local imports
+@@ -36,6 +36,18 @@
+ # append AppLauncher cli args
+ AppLauncher.add_app_launcher_args(parser)
+ args_cli, hydra_args = parser.parse_known_args()
++
++LOCAL_ASSET_ROOT = (
++    Path(__file__).resolve().parents[2]
++    / "source/go2_demo/go2_demo/assets/isaac_runtime"
++)
++
++args_cli.kit_args = " ".join([
++    args_cli.kit_args,
++    f"--/persistent/isaac/asset_root/cloud={LOCAL_ASSET_ROOT.as_posix()}",
++    "--/app/settings/loadUserConfig=false",
++    "--/app/settings/saveUserConfig=false",
++])
+ 
+ # always enable cameras to record video
+ if args_cli.video:
+@@ -96,7 +108,7 @@
+ from isaaclab_tasks.utils import get_checkpoint_path
+ from isaaclab_tasks.utils.hydra import hydra_task_config
+ 
+-# PLACEHOLDER: Extension template (do not remove this comment)
++import go2_demo.tasks  # noqa: F401
+ 
+ torch.backends.cuda.matmul.allow_tf32 = True
+ torch.backends.cudnn.allow_tf32 = True

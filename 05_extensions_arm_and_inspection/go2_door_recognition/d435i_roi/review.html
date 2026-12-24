@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>D435i ROI 审核</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #12161c;
+    --panel: #1b222c;
+    --surface: #252f3c;
+    --line: #394657;
+    --text: #eef4fc;
+    --muted: #b9c6d5;
+    --blue: #96c7ff;
+    --mint: #77e0b5;
+    --amber: #ffd083;
+    --danger: #ffada0;
+  }
+  * {box-sizing: border-box}
+  body {margin: 0; color: var(--text); background: var(--bg); font: 16px/1.5 system-ui, sans-serif}
+  main {max-width: 1530px; margin-inline: auto; padding: 20px 22px 30px}
+  h1,h2,p {margin: 0}
+  h1 {font-size: clamp(23px,3vw,32px)}
+  h2 {font-size: 17px}
+  .muted {color: var(--muted)}
+  header {display: flex; justify-content: space-between; gap: 14px; align-items: end; margin-bottom: 14px}
+  .progress-info {font-size: 14px; min-width: min(370px,100%)}
+  .progress-info p {display: flex; flex-wrap: wrap; gap: 4px 15px; justify-content: space-between}
+  #progress {display: block; width: 100%; height: 9px; margin-top: 6px; accent-color: var(--mint)}
+  .navigation {display: flex; flex-wrap: wrap; align-items: end; gap: 9px; margin-bottom: 12px}
+  .navigation label {display: grid; gap: 3px; font-size: 13px; color: var(--muted)}
+  .navigation .jump {flex: 1; min-width: 165px}
+  .navigation .jump select {max-width: 100%}
+  .workspace {display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(290px,1fr); gap: 13px; align-items: start}
+  .panel {background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px; min-width: 0}
+  .viewer {overflow: hidden; padding: 0}
+  .viewer-tools, .section-head, .file-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px
+  }
+  .viewer-tools {padding: 9px 12px}
+  .zoom-control {display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px}
+  .zoom-control input {width: min(120px,23vw); accent-color: var(--blue)}
+  .zoom-control output {min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums}
+  button, select, input, output, a {font: inherit}
+  button, select, input[type="number"] {
+    min-height: 40px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px
+  }
+  button {cursor: pointer; touch-action: manipulation}
+  button:hover:not(:disabled) {border-color: var(--blue)}
+  button:disabled {opacity: .54; cursor: default}
+  :focus-visible {outline: 2px solid var(--blue); outline-offset: 2px}
+  .viewport {position: relative; max-height: min(76vh,840px); overflow: auto; background: #080b0e;
+    border-block: 1px solid var(--line); overscroll-behavior: contain}
+  .stage {position: relative; width: 100%; aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden;
+    user-select: none; -webkit-user-select: none}
+  .stage[data-drawing="true"] {cursor: crosshair; touch-action: none}
+  .stage img {display: block; width: 100%; height: auto; pointer-events: none}
+  [hidden] {display: none !important}
+  .empty {position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--muted)}
+  .box {position: absolute; border: 2px solid var(--mint); background: transparent;
+    box-shadow: 0 0 0 160vmax #030a1354; touch-action: none; cursor: grab}
+  .box:active {cursor: grabbing}
+  .stage[data-drawing="true"] .box {pointer-events: none; border-color: var(--amber)}
+  .handle {position: absolute; width: 24px; height: 24px; transform: translate(-50%,-50%);
+    touch-action: none; cursor: inherit}
+  .handle::after {content: ""; position: absolute; inset: 8px; background: var(--mint); border: 1px solid #082619; border-radius: 1px}
+  .handle[data-dir="nw"] {left: 0; top: 0; cursor: nwse-resize}
+  .handle[data-dir="ne"] {left: 100%; top: 0; cursor: nesw-resize}
+  .handle[data-dir="sw"] {left: 0; top: 100%; cursor: nesw-resize}
+  .handle[data-dir="se"] {left: 100%; top: 100%; cursor: nwse-resize}
+  .handle[data-dir="n"] {left: 50%; top: 0; cursor: ns-resize}
+  .handle[data-dir="s"] {left: 50%; top: 100%; cursor: ns-resize}
+  .handle[data-dir="w"] {left: 0; top: 50%; cursor: ew-resize}
+  .handle[data-dir="e"] {left: 100%; top: 50%; cursor: ew-resize}
+  .viewer-footer {padding: 10px 12px; display: grid; gap: 8px}
+  .file-meta {font-size: 13px; color: var(--muted)}
+  .file-meta #identity {color: var(--blue); font-weight: 600; font-variant-numeric: tabular-nums}
+  .coords {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px}
+  .coords label {display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 4px; font-size: 13px}
+  .coords input {width: 100%; padding-inline: 5px; min-height: 36px}
+  .sidebar {display: grid; gap: 12px}
+  .info {display: grid; gap: 10px}
+  #labels {font-size: 21px; font-weight: 700}
+  .tag {font-size: 13px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 3px 7px; white-space: nowrap}
+  .tag[data-status="approved"] {color: var(--mint)}
+  .tag[data-status="skipped"] {color: var(--amber)}
+  .rule {color: var(--muted); font-size: 14px}
+  .crop-stage {margin-top: 9px; min-height: 132px; display: grid; place-items: center;
+    border-radius: 7px; background: #0b0e14; padding: 5px; overflow: hidden}
+  #preview {display: block; width: auto; height: auto; max-width: 100%; max-height: min(37vh,335px)}
+  .actions {display: grid; grid-template-columns: 1fr 1fr; gap: 7px}
+  .actions button {min-height: 43px}
+  .primary {grid-column: 1 / -1; font-size: 17px; font-weight: 750; color: #062017; background: var(--mint); border-color: var(--mint)}
+  .notice {grid-column: 1 / -1; min-height: 1.5em; color: var(--muted); font-size: 13px}
+  .notice[data-kind="ok"] {color: var(--mint)}
+  .notice[data-kind="error"] {color: var(--danger)}
+  .subfooter {font-size: 13px; color: var(--muted); overflow-wrap: anywhere}
+  .subfooter a {color: var(--blue)}
+  @media (max-width: 880px) {
+    main {padding: 12px 10px 20px}
+    .workspace {grid-template-columns: minmax(0,1fr)}
+    .sidebar {grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start}
+    .actions {grid-column: 1 / -1}
+    header {display: grid; gap: 7px}
+    .viewport {max-height: 60vh}
+  }
+  @media (max-width: 480px) {
+    .sidebar {grid-template-columns: minmax(0,1fr)}
+    .crop-stage {min-height: 90px}
+    .viewer-tools,.viewer-footer {padding-inline: 7px}
+    .coords label {grid-template-columns: 1fr; gap: 0}
+  }
+</style>
+<main>
+  <header>
+    <h1>D435i ROI 审核</h1>
+    <div class="progress-info">
+      <p><strong id="done">0 / 108 已确认</strong><span id="remainder" class="muted"></span></p>
+      <progress id="progress" max="108" value="0" aria-label="确认进度"></progress>
+    </div>
+  </header>
+
+  <nav class="navigation" aria-label="选择审核图片">
+    <label>集合
+      <select id="split">
+        <option value="">全部集合</option><option value="train">训练集</option>
+        <option value="val">验证集</option><option value="test">测试集</option><option value="excluded">隔离</option>
+      </select>
+    </label>
+    <label>审核状态
+      <select id="filter">
+        <option value="">全部状态</option><option value="pending">待审核</option>
+        <option value="approved">已确认</option><option value="skipped">已跳过</option>
+      </select>
+    </label>
+    <label class="jump">图片 <select id="jump"></select></label>
+    <button id="prev" title="左方向键">上一张</button>
+    <button id="next" title="右方向键">下一张</button>
+  </nav>
+
+  <div class="workspace">
+    <section class="panel viewer" aria-labelledby="sourceTitle">
+      <div class="viewer-tools">
+        <h2 id="sourceTitle">原图 <span class="muted" id="sourceSize"></span></h2>
+        <label class="zoom-control" for="zoom">视图缩放
+          <input id="zoom" type="range" min="100" max="250" step="25" value="100">
+          <output id="zoomLabel" for="zoom">100%</output>
+        </label>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage">
+          <img id="image" alt="D435i RGB 原始照片" draggable="false" width="1280" height="720" hidden>
+          <div class="empty" id="empty">正在读取标注</div>
+          <div class="box" id="box" aria-label="可编辑的 ROI 矩形框" hidden>
+            <span class="handle" data-dir="nw"></span><span class="handle" data-dir="n"></span>
+            <span class="handle" data-dir="ne"></span><span class="handle" data-dir="e"></span>
+            <span class="handle" data-dir="se"></span><span class="handle" data-dir="s"></span>
+            <span class="handle" data-dir="sw"></span><span class="handle" data-dir="w"></span>
+          </div>
+        </div>
+      </div>
+      <div class="viewer-footer">
+        <div class="file-meta">
+          <span id="identity"></span><time id="timestamp"></time>
+        </div>
+        <div class="coords" aria-label="ROI 原图像素坐标">
+          <label>X <input id="x" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>Y <input id="y" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>宽 <input id="w" type="number" min="16" step="1" inputmode="numeric"></label>
+          <label>高 <input id="h" type="number" min="16" step="1" inputmode="numeric"></label>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="标注信息和操作">
+      <section class="panel info">
+        <div class="section-head"><h2>原始标签</h2><span id="status" class="tag">待审核</span></div>
+        <p id="labels">—</p>
+        <p id="rule" class="rule"></p>
+      </section>
+      <section class="panel">
+        <div class="section-head"><h2>裁剪预览</h2><span id="cropSize" class="muted"></span></div>
+        <div class="crop-stage"><canvas id="preview" aria-label="当前选框的裁剪预览" hidden></canvas></div>
+        <p id="cropLink" class="subfooter" hidden><a id="exported" target="_blank" rel="noopener">打开已保存的裁剪原图</a></p>
+      </section>
+      <section class="panel actions" aria-label="审核操作">
+        <button id="approve" class="primary" title="Enter">确认并保存裁剪</button>
+        <button id="draw" aria-pressed="false">重新标注</button>
+        <button id="reset">恢复初框</button>
+        <button id="skip">跳过</button>
+        <button id="pending">下一张待审核</button>
+        <p id="notice" class="notice" role="status" aria-live="polite">拖动框内可移动，拖动边角可调整大小</p>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script>
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const text = {
+    single: '单门', double: '双门', inside: '室内', outside: '室外', closed: '关闭', ajar: '微开', open: '打开',
+    train: '训练集', val: '验证集', test: '测试集', excluded: '隔离', pending: '待审核', approved: '已确认', skipped: '已跳过'
+  };
+  let items = [], rules = {}, current = null, roi = null, activePointer = null;
+  let loading = false, busy = false, drawing = false, frameId = 0;
+  const stage = $('stage'), box = $('box'), image = $('image'), notice = $('notice');
+  const numbers = ['x', 'y', 'w', 'h'];
+  const minimum = 16;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  let listed = [];
+
+  function feedback(value, kind = '') {
+    notice.textContent = value;
+    notice.dataset.kind = kind;
+  }
+
+  async function api(url, payload) {
+    const options = payload ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)} : {};
+    const response = await fetch(url, options);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || '请求失败');
+    return result;
+  }
+
+  function setDrawing(value) {
+    drawing = value;
+    stage.dataset.drawing = String(value);
+    $('draw').setAttribute('aria-pressed', String(value));
+    $('draw').textContent = value ? '取消重画' : '重新标注';
+  }
+
+  function updateButtons() {
+    const position = current ? listed.findIndex(row => row.id === current.id) : -1;
+    $('prev').disabled = busy || position <= 0;
+    $('next').disabled = busy || position < 0 || position + 1 >= listed.length;
+    $('jump').disabled = busy || listed.length === 0;
+    $('split').disabled = busy;
+    $('filter').disabled = busy;
+    for (const id of ['approve','draw','reset','skip', ...numbers]) $(id).disabled = busy || !current || loading;
+    $('pending').disabled = busy || !listed.some(row => row.status === 'pending' && row.id !== current?.id);
+  }
+
+  function refreshList() {
+    listed = items.filter(row => (!$('split').value || row.split === $('split').value) &&
+                                   (!$('filter').value || row.status === $('filter').value));
+    const position = current ? listed.findIndex(row => row.id === current.id) : -1;
+    const choices = listed.map((row, i) => new Option(
+      (i + 1) + '/' + listed.length + ' · ' + row.id + ' · ' + text[row.door_type] + ' ' +
+      text[row.state] + ' · ' + text[row.split] + ' · ' + text[row.status], row.id));
+    if (position < 0) choices.unshift(new Option(listed.length ? '选择图片' : '无符合条件的图片', ''));
+    $('jump').replaceChildren(...choices);
+    $('jump').value = position < 0 ? '' : current.id;
+    updateButtons();
+  }
+
+  function refreshInfo() {
+    const approved = items.filter(row => row.status === 'approved').length;
+    const skipped = items.filter(row => row.status === 'skipped').length;
+    $('done').textContent = approved + ' / ' + items.length + ' 已确认';
+    $('remainder').textContent = '待审核 ' + (items.length - approved - skipped) + ' · 已跳过 ' + skipped;
+    $('progress').max = items.length || 1;
+    $('progress').value = approved;
+    if (current) {
+      $('sourceSize').textContent = current.width + '×' + current.height;
+      $('labels').textContent = [current.door_type, current.side, current.state].map(key => text[key]).join(' / ');
+      $('status').textContent = text[current.status];
+      $('status').dataset.status = current.status;
+      $('identity').textContent = current.id + ' · ' + text[current.split];
+      $('rule').textContent = rules[current.rule];
+      $('timestamp').dateTime = current.timestamp_utc;
+      $('timestamp').textContent = current.timestamp_utc.replace('T',' ').split('.')[0] + ' UTC';
+      $('cropLink').hidden = !current.crop_path;
+      $('exported').href = current.crop_path ? '/crop?id=' + encodeURIComponent(current.id) : '#';
+    }
+  }
+
+  function renderBox() {
+    if (!roi || !current || loading) return;
+    const [x, y, right, bottom] = roi;
+    const w = right - x, h = bottom - y;
+    box.style.left = (x / current.width * 100) + '%';
+    box.style.top = (y / current.height * 100) + '%';
+    box.style.width = (w / current.width * 100) + '%';
+    box.style.height = (h / current.height * 100) + '%';
+    box.hidden = false;
+    $('cropSize').textContent = w + '×' + h + ' px';
+    for (const [i, value] of [x, y, w, h].entries()) $(numbers[i]).value = value;
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = requestAnimationFrame(() => {
+      frameId = 0;
+      if (loading || image.naturalWidth !== current.width || image.hidden) return;
+      const canvas = $('preview');
+      const ratio = Math.min(1, 520 / Math.max(w, h));
+      canvas.width = Math.max(1, Math.round(w * ratio));
+      canvas.height = Math.max(1, Math.round(h * ratio));
+      canvas.getContext('2d').drawImage(image, x, y, w, h, 0, 0, canvas.width, canvas.height);
+      canvas.hidden = false;
+    });
+  }
+
+  async function choose(item, persistCursor = true) {
+    if (busy || !item || item.id === current?.id) return;
+    current = item;
+    roi = item.roi.slice();
+    setDrawing(false);
+    loading = true;
+    image.hidden = true;
+    box.hidden = true;
+    $('empty').hidden = false;
+    $('empty').textContent = '正在载入原图';
+    $('preview').hidden = true;
+    $('cropSize').textContent = '';
+    $('zoom').value = 100;
+    applyZoom();
+    $('viewport').scrollTo(0, 0);
+    image.src = '/image?id=' + encodeURIComponent(item.id);
+    refreshInfo();
+    refreshList();
+    if (persistCursor) {
+      busy = true;
+      updateButtons();
+      try {
+        await api('/api/cursor', {id: item.id});
+      } catch (error) {
+        feedback(error.message, 'error');
+      } finally {
+        busy = false;
+        updateButtons();
+      }
+    }
+  }
+
+  image.addEventListener('load', () => {
+    if (!current || image.naturalWidth !== current.width || image.naturalHeight !== current.height) return;
+    loading = false;
+    image.hidden = false;
+    $('empty').hidden = true;
+    renderBox();
+    updateButtons();
+  });
+  image.addEventListener('error', () => {
+    loading = true;
+    $('empty').textContent = '原图载入失败，请刷新后重试';
+    updateButtons();
+  });
+
+  async function edit(op) {
+    if (!current || loading || busy) return;
+    const item = current;
+    const position = listed.findIndex(row => row.id === item.id);
+    const next = op === 'confirm' && position >= 0 ? listed[position + 1] : null;
+    let advance = false;
+    busy = true;
+    updateButtons();
+    try {
+      const {item: updated} = await api('/api/edit', {id: item.id, revision: item.revision, op, roi});
+      items = items.map(row => row.id === updated.id ? updated : row);
+      current = updated;
+      roi = updated.roi.slice();
+      refreshInfo();
+      refreshList();
+      renderBox();
+      if (op === 'confirm') {
+        advance = Boolean(next);
+        feedback(advance ? '✓ 上一张裁剪已保存' : '✓ 已确认并保存裁剪图', 'ok');
+      }
+      else if (op === 'skip') feedback('已跳过，可在审核状态中找到这张图');
+      else if (op === 'reset') feedback('已恢复初框并保存待审核状态');
+      else if (op === 'draft') feedback('坐标草稿已保存');
+    } catch (error) {
+      feedback(error.message, 'error');
+    } finally {
+      busy = false;
+      updateButtons();
+    }
+    if (advance) await choose(next);
+  }
+
+  function applyZoom() {
+    stage.style.width = $('zoom').value + '%';
+    $('zoomLabel').textContent = $('zoom').value + '%';
+  }
+  $('zoom').addEventListener('input', applyZoom);
+
+  function move(step) {
+    const i = listed.findIndex(row => row.id === current?.id);
+    if (i >= 0) choose(listed[i + step]);
+  }
+  $('prev').addEventListener('click', () => move(-1));
+  $('next').addEventListener('click', () => move(1));
+  $('jump').addEventListener('change', () => choose(items.find(row => row.id === $('jump').value)));
+  for (const id of ['split', 'filter']) {
+    $(id).addEventListener('change', () => {
+      refreshList();
+      if (listed.length && !listed.some(row => row.id === current?.id)) choose(listed[0]);
+    });
+  }
+  $('pending').addEventListener('click', () => {
+    const after = listed.findIndex(row => row.id === current?.id);
+    const sequence = listed.slice(after + 1).concat(listed.slice(0, after + 1));
+    choose(sequence.find(row => row.status === 'pending' && row.id !== current?.id));
+  });
+  for (const [id, op] of [['approve','confirm'],['skip','skip'],['reset','reset']]) {
+    $(id).addEventListener('click', () => {
+      setDrawing(false);
+      edit(op);
+    });
+  }
+  $('draw').addEventListener('click', () => {
+    setDrawing(!drawing);
+    feedback(drawing ? '在原图上按住并拖出新矩形框' : '已退出重新标注模式');
+  });
+  for (const id of numbers) {
+    $(id).addEventListener('change', () => {
+      if (!current || busy || loading || numbers.some(name => $(name).value === '')) return renderBox();
+      let [x, y, w, h] = numbers.map(name => Math.round(Number($(name).value)));
+      x = clamp(x, 0, current.width - minimum);
+      y = clamp(y, 0, current.height - minimum);
+      w = clamp(w, minimum, current.width - x);
+      h = clamp(h, minimum, current.height - y);
+      roi = [x, y, x + w, y + h];
+      renderBox();
+      edit('draft');
+    });
+  }
+
+  function coords(event) {
+    const rect = stage.getBoundingClientRect();
+    return [
+      clamp(Math.round((event.clientX - rect.x) / rect.width * current.width), 0, current.width),
+      clamp(Math.round((event.clientY - rect.y) / rect.height * current.height), 0, current.height)
+    ];
+  }
+  stage.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || !current || busy || loading || activePointer) return;
+    if (!drawing && !event.target.closest('.box')) return;
+    event.preventDefault();
+    activePointer = {id: event.pointerId, start: coords(event), original: roi.slice(),
+                     kind: drawing ? 'draw' : (event.target.closest('.handle')?.dataset.dir || 'move')};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', event => {
+    if (!activePointer || event.pointerId !== activePointer.id) return;
+    const [x, y] = coords(event);
+    const {start: [sx, sy], original: [a, b, c, d], kind} = activePointer;
+    const dx = x - sx, dy = y - sy;
+    if (kind === 'draw') {
+      if (Math.abs(dx) < minimum || Math.abs(dy) < minimum) return;
+      roi = [Math.min(x, sx), Math.min(y, sy), Math.max(x, sx), Math.max(y, sy)];
+    } else if (kind === 'move') {
+      const left = clamp(a + dx, 0, current.width - (c - a));
+      const top = clamp(b + dy, 0, current.height - (d - b));
+      roi = [left, top, left + c - a, top + d - b];
+    } else {
+      roi = [
+        kind.includes('w') ? clamp(a + dx, 0, c - minimum) : a,
+        kind.includes('n') ? clamp(b + dy, 0, d - minimum) : b,
+        kind.includes('e') ? clamp(c + dx, a + minimum, current.width) : c,
+        kind.includes('s') ? clamp(d + dy, b + minimum, current.height) : d
+      ];
+    }
+    renderBox();
+  });
+  function endPointer(event, cancelled = false) {
+    if (!activePointer || event.pointerId !== activePointer.id) return;
+    const drag = activePointer;
+    activePointer = null;
+    if (cancelled) {
+      roi = drag.original;
+      renderBox();
+      return;
+    }
+    if (roi.every((value, i) => value === drag.original[i])) return;
+    setDrawing(false);
+    edit('draft');
+  }
+  stage.addEventListener('pointerup', event => endPointer(event));
+  stage.addEventListener('pointercancel', event => endPointer(event, true));
+
+  document.addEventListener('keydown', event => {
+    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.key === 'Escape') {
+      setDrawing(false);
+      return;
+    }
+    if (event.target.closest('input, select, button, a, textarea, [contenteditable]')) return;
+    if (event.key === 'Enter' && !$('approve').disabled) $('approve').click();
+    else if (event.key === 'ArrowLeft') move(-1);
+    else if (event.key === 'ArrowRight') move(1);
+    else return;
+    event.preventDefault();
+  });
+
+  async function start() {
+    for (const id of ['approve','draw','reset','skip','pending','prev','next','jump', ...numbers]) $(id).disabled = true;
+    try {
+      const state = await api('/api/state');
+      items = state.items;
+      rules = state.rules;
+      await choose(items.find(row => row.id === state.cursor) || items[0], false);
+    } catch (error) {
+      $('empty').textContent = '无法载入审核数据';
+      feedback(error.message, 'error');
+    }
+  }
+  start();
+</script>
+</html>

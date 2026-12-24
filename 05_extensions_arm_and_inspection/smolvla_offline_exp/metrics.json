@@ -1,0 +1,26 @@
+{
+  "before": {
+    "normalized_mae": 1.0740106105804443,
+    "joints_mae": 0.21494297683238983,
+    "gripper_mae": 0.02187686413526535
+  },
+  "hold_state": {
+    "normalized_mae": 0.5641111135482788,
+    "joints_mae": 0.1274116486310959,
+    "gripper_mae": 0.009222632274031639
+  },
+  "mean_action": {
+    "normalized_mae": 0.8566546440124512,
+    "joints_mae": 0.17067274451255798,
+    "gripper_mae": 0.021977180615067482
+  },
+  "after": {
+    "normalized_mae": 0.7125914692878723,
+    "joints_mae": 0.13594672083854675,
+    "gripper_mae": 0.022716492414474487
+  },
+  "reload_max_diff": 0.0,
+  "steps": 80,
+  "elapsed_s": 12.609646155964583,
+  "peak_gpu_GiB": 1.3414907455444336
+}

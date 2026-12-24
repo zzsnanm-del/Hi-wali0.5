@@ -1,0 +1,12 @@
+import numpy as np,json,matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib import font_manager
+from pathlib import Path
+r=Path('work/measured-distance-audit');o=Path('outputs');font_manager.fontManager.addfont('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc');plt.rcParams.update({'font.family':font_manager.FontProperties(fname='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc').get_name(),'axes.unicode_minus':False,'font.size':11})
+c=json.loads((r/'comparison.json').read_text());m=json.loads((r/'map_alignment.json').read_text());tr=np.load(r/'trajectories.npz');fig,ax=plt.subplots(1,2,figsize=(12,5.5))
+labels=['实测（约）','原厂 odom','AMCL 地图位移','机身点云配准','附近地图配准'];values=[2.63,c['native_odom_distance_m'],c['current_amcl_map_distance_m'],c['body_registration'][0]['distance_m'],c['nearby_mapfit_distance_m']];cols=['#555555','#397bad','#b97944','#409276','#7e6498'];ax[0].barh(labels,values,color=cols);ax[0].invert_yaxis();ax[0].set(xlim=(0,3.1),xlabel='第二次有效前进的起终点平面位移（米）',title='实测距离与雷达几何相近');ax[0].axvline(2.63,color='grey',ls='--',alpha=.5)
+for i,v in enumerate(values):ax[0].text(v+.03,i,f'{v:.2f} m',va='center')
+sel=(tr['t']>=190)&(tr['t']<=225);p0=np.median(tr['odom'][(tr['t']>=195)&(tr['t']<=198)],axis=0);a0=np.array(m['start_a']['current_pose']);ax[1].plot(tr['t'][sel],np.linalg.norm(tr['odom'][sel,:2]-p0[:2],axis=1),label='原厂 odom',color=cols[1]);ax[1].plot(tr['t'][sel],np.linalg.norm(tr['corrected'][sel,:2]-a0[:2],axis=1),label='AMCL 校正后的地图位移',color=cols[2]);ax[1].hlines(2.63,215,225,colors=cols[0],linestyles='--',label='停稳后实测约 2.63 m');ax[1].axvspan(195,198,color='#6a9d77',alpha=.15);ax[1].axvspan(215,220,color='#6a9d77',alpha=.15);ax[1].set(xlabel='相对录包开始时间（秒）',ylabel='距有效前进起点的平面距离（米）',title='有效段与两侧静止窗口');ax[1].legend(fontsize=9);ax[1].grid(alpha=.2)
+fig.suptitle('Go2 实测距离核对｜第二次前进｜2026-10-17',fontsize=15);fig.tight_layout(rect=(0,.055,1,.94));fig.text(.03,.02,'第一次误操作、第三次后退均未计入。实测约数未给出误差范围；配准不是通用标定，本轮未写入距离增益。',fontsize=10);fig.savefig(o/'Go2实测距离诊断_2026-10-17.png',dpi=150)
+all={k:json.loads((r/f).read_text()) for k,f in [('comparison','comparison.json'),('robot_pose_comparison','robot_pose_comparison.json'),('bag','extraction_summary.json'),('analysis','analysis.json'),('map_alignment','map_alignment.json'),('registration','registration.json')]};(o/'Go2实测距离诊断数据_2026-10-17.json').write_text(json.dumps(all,ensure_ascii=False,indent=2))

@@ -1,0 +1,365 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LightNav 0.5 · Go2 Follow Console</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#132c3d;background:#f3f6f7;font:15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1150px;margin:auto;padding:0 24px}
+header,.row,nav,form,.brand,.tag{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{height:76px}
+.brand{font-weight:700;letter-spacing:-.5px;font-size:22px}
+.brand span{font-size:13px;letter-spacing:0;color:#64788b;border-left:1px solid #cbd7df;padding-left:14px;font-weight:500}
+.tag{border-radius:7px;color:#4d6675;background:#e4ecee;padding:6px 12px;font-size:13px;font-weight:600}
+.tag.running{color:#fff;background:#007765}
+.tag.error{color:#fff;background:#b0352b}
+svg{flex-shrink:0}
+section{background:#fff;border:1px solid #d9e3e7;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px #173d5005}
+.prompt{padding:18px 22px 16px}
+h2{font-size:16px;line-height:1.4;margin:0}
+small,footer{color:#607485;font-size:13px}
+button,input{font:inherit;color:inherit;border-radius:10px}
+button{cursor:pointer;border:1px solid #ccd9df;background:#fff;font-weight:600;padding:11px 20px;white-space:nowrap}
+button:disabled{opacity:.5;cursor:default}
+form{margin:12px 0 8px}
+input{border:1px solid #c1d1d8;padding:11px 14px;background:#f9fbfc;min-width:0;flex:1}
+#toggle{background:#007765;color:#fff;border-color:#007765}
+#toggle:hover:enabled{background:#005c4f}
+#toggle.active{background:#b74717;border-color:#b74717}
+#stop{background:#ab3028;color:#fff;border-color:#ab3028}
+#stop:disabled{background:#efe5e4;color:#8c5d59;border-color:#e0cfcd}
+nav{flex-wrap:wrap;gap:6px 14px}
+nav button{padding:2px;border:none;color:#006f63;font-size:13px;font-weight:500;background:transparent}
+nav button:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:1.19fr 1fr;gap:16px;margin-top:16px}
+.top{padding:14px 20px;height:54px}
+.view{position:relative;background:#102632;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.view img,.overlay,#empty{position:absolute;inset:0;width:100%;height:100%}
+#empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#b6ccd5;padding:20px}
+#empty small{color:#95aebb}#empty strong{color:#e6f2f5;font-weight:500}
+.overlay{pointer-events:none}
+#badge{position:absolute;top:14px;left:14px;background:#0b1c27d9;color:#fff;padding:5px 10px;font-size:12px;border-radius:6px}
+#snap{position:absolute;width:32%;bottom:12px;right:12px;aspect-ratio:4/3;box-shadow:0 0 0 2px #fffc,0 3px 12px #10263266;background:#102632;border-radius:7px}
+#snap img{border-radius:7px}
+#snap small{background:#102632da;color:#fff;position:absolute;bottom:0;left:0;padding:2px 6px;border-radius:0 4px 0 7px;font-size:11px}
+.dot{position:absolute;display:none;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;place-items:center}
+#opos{border:2px solid #47ffda;background:#03ffd924}
+#opos:after{content:"";width:6px;height:6px;border-radius:50%;background:#47ffda}
+#apos{border:2px solid #ffb84d;background:#ffb84d24}
+#apos:after{content:"";width:6px;height:6px;border-radius:50%;background:#ffb84d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;text-align:center}
+.stats>div+div{border-left:1px solid #dde6eb}
+.stats b{display:block;margin-top:3px;font-size:17px}
+.right{display:flex;flex-direction:column}
+.plot{margin:0 18px;background:#f6f9fa;border-radius:11px;flex:1;position:relative;min-height:260px}
+canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#endpoint{margin:9px 18px;text-align:center;font-size:13px;color:#435d6f}
+.speeds{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e3ebee;padding:12px 20px}
+.speeds b{font-size:24px;color:#036f64;margin-right:5px;font-weight:650}
+#adapter{padding:12px 18px;background:#eff6f6;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#state{color:#087468;font-size:14px;text-align:right;flex:1;overflow-wrap:anywhere}
+#state.error{color:#b04227}
+#fps{color:#027863;font-weight:600}
+footer{padding:14px 3px 22px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ .grid{grid-template-columns:1fr}header,main{padding:0 12px}
+ .brand span{display:none}form{flex-wrap:wrap;gap:8px}input{flex:auto;width:100%}form button{flex:1}
+}
+</style>
+
+<header>
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="11" fill="#007765"/>
+      <path d="M8 26 18 7l10 19-10-5z" fill="#aff6db"/>
+      <path d="m18 7 10 19-10-5z" fill="white"/>
+    </svg>
+    LightNav 0.5 <span>Go2 Follow Console</span>
+  </div>
+  <div class="tag" id="statusBadge">IDLE</div>
+</header>
+
+<main>
+  <section class="prompt">
+    <div class="row">
+      <h2>Follow · 人员跟随指令</h2>
+      <span id="state" role="status">等待开始</span>
+    </div>
+    <form id="form">
+      <input id="instruction" aria-label="跟随指令" required placeholder="输入要跟随的目标人物描述"
+             value="Follow the person wearing a gray jacket and black pants." autocomplete="off">
+      <button type="submit" id="toggle" disabled>▶ Start Follow</button>
+      <button type="button" id="stop" disabled>STOP</button>
+    </form>
+    <nav>
+      <small>示例</small>
+      <button type="button">Follow the person wearing a gray jacket and black pants.</button>
+      <button type="button">Follow the person in front of you.</button>
+      <button type="button">跟随穿灰色外套和黑色长裤的人。</button>
+    </nav>
+  </section>
+
+  <div class="grid">
+    <section>
+      <div class="row top"><h2>实时 RGB</h2><small id="fps">D435i · 正在连接</small></div>
+      <div class="view">
+        <img id="photo" alt="D435i 实时 RGB" hidden>
+        <div id="empty">
+          <strong id="message">正在连接 Jetson 相机</strong>
+          <small>打开网页自动播放 30 Hz RGB</small>
+        </div>
+        <div class="overlay">
+          <div id="snap" hidden>
+            <img id="shot" alt="模型输入帧">
+            <div id="opos" class="dot" title="Object Point"></div>
+            <div id="apos" class="dot" title="Affordance Point"></div>
+            <small id="shotLabel">推理帧</small>
+          </div>
+          <div id="badge">连接中</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div><small>模型推理</small><b id="model">—</b></div>
+        <div><small>采集至回包</small><b id="age">—</b></div>
+        <div><small>Go2 状态码</small><b id="code">—</b></div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="top row">
+        <h2>预测轨迹</h2>
+        <small id="hz">推理 — Hz</small>
+        <small id="frame">10 路点 / 1.0 s</small>
+      </div>
+      <div class="plot"><canvas width="820" height="580" id="plot"></canvas></div>
+      <p id="endpoint">机身朝前，左侧为正方向（青点=目标人，橙点=通行方向）</p>
+      <div class="speeds">
+        <div><small>MPC 前进速度</small><div><b id="v">—</b><small>m/s</small></div></div>
+        <div><small>MPC 角速度</small><div><b id="w">—</b><small>rad/s</small></div></div>
+      </div>
+      <div id="adapter">Adapter　等待启动</div>
+    </section>
+  </div>
+
+  <footer>点击「Start Follow」直接启动推理并驱动 Go2（请提前手动站稳并留好空间）　·　前进上限 0.50 m/s　·　转向上限 ±1.00 rad/s　·　空闲 3 分钟释放 GPU</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id), text = (id, v) => $(id).textContent = v;
+const ctx = $('plot').getContext('2d');
+
+function draw(points = []) {
+  const c = ctx, x = 410, y = 493;
+  const scale = 400 / Math.max(1, ...points.flatMap(([u, v]) => [u, Math.abs(v) * 1.26, -u * 8]));
+  c.clearRect(0, 0, 820, 580);
+  function line(x1, y1, x2, y2, color = '#d7e3e7', size = 1.5) {
+    c.strokeStyle = color; c.lineWidth = size; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+  }
+  function label(t, lx, ly) {
+    c.fillStyle = '#5c7584'; c.textAlign = 'center'; c.font = '23px system-ui'; c.fillText(t, lx, ly);
+  }
+  const gap = scale < 250 ? .5 : .25;
+  for (let d = gap; d * scale <= 442; d += gap) {
+    line(74, y - d * scale, 780, y - d * scale); label(d.toFixed(2), 37, y - d * scale + 8);
+  }
+  for (let i = -1; i <= 1; i += 2) {
+    for (let d = gap; d * scale <= 360; d += gap) line(x + i * d * scale, 41, x + i * d * scale, y + 24);
+  }
+  line(x, 48, x, y + 12, '#8ba7b4', 2); line(74, y, 780, y, '#8ba7b4', 2);
+  label('前方 / m', 410, 30); label('左', 90, 550); label('Go2', 410, 557); label('右', 760, 550);
+  c.fillStyle = '#17384d'; c.beginPath(); c.moveTo(x, y - 16); c.lineTo(x - 14, y + 16); c.lineTo(x + 14, y + 16); c.fill();
+  let a = x, b = y;
+  for (const [f, l, h] of points) {
+    const u = x - l * scale, v = y - f * scale;
+    line(a, b, u, v, '#008778', 6);
+    line(u, v, u - 21 * Math.sin(h), v - 21 * Math.cos(h), '#dc782b', 4);
+    c.fillStyle = '#008778'; c.beginPath(); c.arc(u, v, 7, 0, Math.PI * 2); c.fill();
+    a = u; b = v;
+  }
+  if (points.length) {
+    const [f, l, h] = points.at(-1);
+    text('endpoint', '终点　前向 ' + f.toFixed(2) + ' m　左向 ' + l.toFixed(2) + ' m　朝向 ' + (h * 180 / Math.PI).toFixed(1) + '°');
+  } else {
+    text('endpoint', '机身朝前，左侧为正方向（青点=目标人，橙点=通行方向）');
+  }
+}
+
+let socket = null, rgb = null, online = false, closingPage = false;
+let latestURL = null, snapshotURL = null, rateStart = 0, rateCount = 0;
+let seq = -1, pending = null, early = null, timer = null, manual = false, ended = false;
+const frames = new Map(), ticks = [];
+
+function setStatus(badge, detail, isErr = false) {
+  text('statusBadge', badge);
+  $('statusBadge').className = 'tag' + (isErr ? ' error' : badge === 'RUNNING' ? ' running' : '');
+  text('state', detail);
+  $('state').className = isErr ? 'error' : '';
+}
+
+function setRunningUI(running) {
+  $('toggle').textContent = running ? '■ Stop Follow' : '▶ Start Follow';
+  $('toggle').classList.toggle('active', running);
+  $('toggle').disabled = !online && !running;
+  $('stop').disabled = !running;
+  $('instruction').readOnly = running;
+  document.querySelectorAll('nav button').forEach(b => b.disabled = running);
+}
+
+function showSpeed(cmd) {
+  const vw = cmd?.mpc;
+  text('v', vw ? vw[0].toFixed(3) : '—');
+  text('w', vw ? vw[1].toFixed(3) : '—');
+  text('adapter', 'Adapter　' + (cmd?.adapter || '等待速度输出'));
+  if (cmd?.error) setStatus('ERROR', cmd.error, true);
+}
+
+function resetResults() {
+  ticks.length = 0; text('hz', '推理 — Hz');
+  $('snap').hidden = true;
+  $('opos').style.display = 'none';
+  $('apos').style.display = 'none';
+  if (snapshotURL) { URL.revokeObjectURL(snapshotURL); snapshotURL = null; }
+  draw(); showSpeed();
+  text('frame', '10 路点 / 1.0 s');
+  for (const k of ['model', 'age', 'code']) text(k, '—');
+}
+
+function measureRate() {
+  const now = performance.now();
+  ticks.push(now); if (ticks.length > 64) ticks.shift();
+  while (ticks.length > 1 && ticks[0] < now - 3000) ticks.shift();
+  const span = now - ticks[0];
+  text('hz', span >= 500 ? '推理 ' + ((ticks.length - 1) * 1000 / span).toFixed(1) + ' Hz' : '推理 — Hz');
+}
+
+function placeDot(el, px) {
+  el.style.display = px ? 'grid' : 'none';
+  if (px) { el.style.left = (px[0] / 6.4) + '%'; el.style.top = (px[1] / 4.8) + '%'; }
+}
+
+function render(row, cmd) {
+  pending = null; clearTimeout(timer); seq = row.seq;
+  const blob = frames.get(row.frame_id);
+  $('snap').hidden = !blob;
+  if (blob) {
+    if (snapshotURL) URL.revokeObjectURL(snapshotURL);
+    snapshotURL = URL.createObjectURL(blob);
+    $('shot').src = snapshotURL;
+    text('shotLabel', row.visible === false ? '不可见' : row.visible === true ? '目标可见' : '推理帧');
+    placeDot($('opos'), row.opos_px);
+    placeDot($('apos'), row.apos_px);
+  }
+  text('frame', '推理帧 ' + row.frame_id);
+  text('model', row.model + ' ms');
+  text('age', row.age + ' ms');
+  text('code', row.code ?? '—');
+  draw(row.points);
+  showSpeed(cmd);
+  if (row.status === 'wait') {
+    setStatus('RUNNING', '目标静止 / 已靠近 · 原地等待（人物移动后自动继续跟随）');
+    showSpeed({ mpc: [0, 0], adapter: 'StopMove()' });
+  } else if (row.status === 'missing_state') {
+    setStatus('RUNNING', '等待里程计对齐中…');
+  } else if (!cmd?.error) {
+    setStatus('RUNNING', row.visible === false ? '目标暂时不可见 · 持续跟随中' : 'Follow 跟随运行中');
+  }
+}
+
+function accept(m) {
+  if (m.kind === 'error') { ended = true; setStatus('ERROR', m.text, true); return; }
+  if (m.kind === 'state') { setStatus(m.state || 'RUNNING', m.text); return; }
+  if (m.kind === 'speed') {
+    if (pending && m.seq === pending.seq) render(pending, m);
+    else if (m.seq === seq) showSpeed(m);
+    else if (m.seq > seq) early = m;
+    return;
+  }
+  if (m.kind === 'frame') {
+    measureRate(); clearTimeout(timer); pending = m;
+    if (early?.seq === m.seq || m.status !== 'mpc') render(m, early?.seq === m.seq ? early : null);
+    else timer = setTimeout(() => render(m, null), 150);
+    early = null;
+  }
+}
+
+function stopFollow() {
+  if (!socket || manual || ended) return;
+  manual = true;
+  clearTimeout(timer);
+  setStatus('IDLE', '正在停止 Go2…');
+  if (socket.readyState === 1) socket.send('stop');
+  else socket.close();
+}
+
+function startFollow() {
+  const instruction = $('instruction').value.trim();
+  if (!instruction || socket || !online) return;
+  ended = manual = false; seq = -1; early = pending = null;
+  resetResults();
+  setRunningUI(true);
+  setStatus('CONNECTING', '正在连接推理与运动服务…');
+  const ws = socket = new WebSocket('ws://' + location.host + '/stream');
+  ws.onopen = () => ws.send(instruction);
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (!manual && !ended) accept(m);
+  };
+  ws.onerror = () => { ended = true; setStatus('ERROR', '网页服务连接异常', true); };
+  ws.onclose = () => {
+    clearTimeout(timer); pending = early = null; socket = null;
+    setRunningUI(false);
+    if (manual) { resetResults(); setStatus('IDLE', '已停止'); }
+    else if (!ended) { setStatus('IDLE', '连接已关闭，Go2 已停机'); }
+  };
+}
+
+function connectRGB() {
+  if (closingPage) return;
+  const ws = rgb = new WebSocket('ws://' + location.host + '/rgb');
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => { ws.send('next'); rateStart = performance.now(); rateCount = 0; };
+  ws.onmessage = e => {
+    const id = new DataView(e.data).getUint32(0);
+    const blob = new Blob([new Uint8Array(e.data, 4)], { type: 'image/jpeg' });
+    frames.set(id, blob); if (frames.size > 45) frames.delete(frames.keys().next().value);
+    if (latestURL) URL.revokeObjectURL(latestURL);
+    latestURL = URL.createObjectURL(blob); $('photo').src = latestURL;
+    $('photo').hidden = false; $('empty').hidden = true;
+    if (!online) {
+      online = true; text('badge', '● RGB 实时'); text('fps', 'D435i · 480 × 360 预览');
+      setRunningUI(!!socket); rateStart = performance.now(); rateCount = 0;
+    }
+    rateCount++; const dt = performance.now() - rateStart;
+    if (dt >= 1500) {
+      text('fps', '480 × 360 预览 · ' + (rateCount * 1000 / dt).toFixed(1) + ' fps');
+      rateStart = performance.now(); rateCount = 0;
+    }
+    ws.send('next');
+  };
+  ws.onclose = () => {
+    if (ws !== rgb) return;
+    online = false; frames.clear(); setRunningUI(!!socket);
+    $('empty').hidden = false; $('photo').hidden = true;
+    text('badge', 'RGB 离线'); text('fps', '正在重连'); text('message', '相机暂不可用，正在重新连接');
+    if (!closingPage) setTimeout(connectRGB, 1800);
+  };
+}
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (socket) stopFollow();
+  else startFollow();
+};
+$('stop').onclick = stopFollow;
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  if (!socket) { $('instruction').value = b.textContent; $('instruction').focus(); }
+});
+window.addEventListener('pagehide', () => { closingPage = true; socket?.close(); rgb?.close(); });
+window.addEventListener('pageshow', e => { if (e.persisted) { closingPage = false; connectRGB(); } });
+
+setRunningUI(false);
+draw();
+connectRGB();
+</script>
+</html>

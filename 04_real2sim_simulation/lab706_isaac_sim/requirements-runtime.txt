@@ -1,0 +1,2 @@
+# SDK supplementary dependency; install with Isaac Sim python.sh, not system Python.
+typing_extensions==4.15.0

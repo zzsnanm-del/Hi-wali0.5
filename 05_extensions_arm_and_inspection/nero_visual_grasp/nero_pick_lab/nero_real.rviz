@@ -1,0 +1,34 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: base_link
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Live NERO
+      Description Source: Topic
+      Description Topic:
+        Value: /nero_real/robot_description
+        Durability Policy: Transient Local
+      Value: true
+    - Class: moveit_rviz_plugin/Trajectory
+      Name: NERO planning preview
+      Robot Description: robot_description
+      Trajectory Topic: /nero_real/display_planned_path
+      Loop Animation: false
+      Value: true
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.0
+      Pitch: 0.55
+      Yaw: -0.65

@@ -1,0 +1,8 @@
+set -e
+umask 077
+source ../env.sh
+export CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false
+export CUDA_CACHE_PATH="$D/cache/cuda" TORCHINDUCTOR_CACHE_DIR="$D/cache/inductor" TRITON_CACHE_DIR="$D/cache/triton" VLLM_CACHE_ROOT="$D/cache/vllm" VLLM_CONFIG_ROOT="$D/cache/vllm-config" FLASHINFER_WORKSPACE_BASE="$D/cache/flashinfer" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2
+export CUDA_HOME=/usr/local/cuda
+export PATH="$CUDA_HOME/bin:$PATH"
+exec python -u "$1/serve.py" "$2" "$3" > "$1/$2.log" 2>&1

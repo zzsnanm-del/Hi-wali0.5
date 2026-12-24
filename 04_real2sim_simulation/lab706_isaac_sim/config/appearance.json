@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "revision": "1.0.1",
+  "color_space": "sRGB hex in config; linear RGB in USD",
+  "scope": "Visual appearance only; no sensor-specific reflectivity calibration",
+  "surfaces": {
+    "wall": {
+      "material_name": "Wall_Matte_BlueGrey",
+      "srgb_hex": "#A7B6C6",
+      "roughness": 0.92
+    },
+    "floor": {
+      "material_name": "Floor_Matte_WarmGrey",
+      "srgb_hex": "#6B6862",
+      "roughness": 0.97
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "isaaclab_base": "5c2ec81cb17532d32f7922dd7fcaae40d123b71a",
+  "env": {
+    "device": "cuda:0",
+    "dt": 0.005,
+    "seed": 42,
+    "decimation": 4,
+    "num_envs": 400,
+    "episode_length_s": 20.0
+  },
+  "runner": {
+    "num_steps_per_env": 124,
+    "max_iterations": 20,
+    "experiment_name": "go2_demo",
+    "policy": {
+      "class_name": "ActorCritic",
+      "init_noise_std": 1.0,
+      "noise_std_type": "scalar",
+      "actor_obs_normalization": {},
+      "critic_obs_normalization": {},
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "critic_hidden_dims": [
+        32,
+        32
+      ],
+      "activation": "elu"
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "learning_rate": 0.001,
+      "schedule": "adaptive",
+      "gamma": 0.99,
+      "lam": 0.95,
+      "entropy_coef": 0.005,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "normalize_advantage_per_mini_batch": false,
+      "rnd_cfg": null,
+      "symmetry_cfg": null
+    },
+    "seed": 42
+  },
+  "artifacts": [
+    "model_19.pt",
+    "exported/policy.pt",
+    "exported/policy.onnx"
+  ]
+}

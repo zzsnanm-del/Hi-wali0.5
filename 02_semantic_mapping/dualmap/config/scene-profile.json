@@ -1,0 +1,17 @@
+{
+  "scene_id": "room706_v1",
+  "name": "706 房间",
+  "source": "scenes/706/scene.usdc",
+  "physics_backend": "private USD-to-MuJoCo conversion; tested Go2 policy retained",
+  "camera_backend": "MuJoCo RGB-D rasterization of source meshes",
+  "view_position": [
+    6.8,
+    -8,
+    6.7
+  ],
+  "view_target": [
+    -0.5,
+    -0.2,
+    0.55
+  ]
+}

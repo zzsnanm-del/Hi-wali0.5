@@ -1,0 +1,9 @@
+{
+  "solver": "PhysX CPU rigid bodies, 120 Hz, CCD",
+  "pose_hold_stiffness_Nm_per_rad": 800.0,
+  "pose_hold_damping_Nm_s_per_rad": 160.0,
+  "pose_hold_max_torque_Nm": 150.0,
+  "passive_hinge_damping_Nm_s_per_rad": 6.0,
+  "dry_hinge_friction": "Not mapped: PhysX jointFriction is load dependent, not constant Nm torque",
+  "basis": "Configurable engineering estimates; pose hold is an optional servo, not a measured door closer. Set stiffness=0 for passive swinging."
+}

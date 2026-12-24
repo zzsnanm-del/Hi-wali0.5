@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "physics_scene_prim": "/PhysicsScene",
+  "up_axis": "Z",
+  "meters_per_unit": 1.0,
+  "kilograms_per_unit": 1.0,
+  "gravity_m_s2": 9.81,
+  "physics_dt_s": 0.005,
+  "rendering_dt_s": 0.02,
+  "backend": "numpy",
+  "physics_device": "cpu",
+  "materials": [
+    {
+      "prim_path": "/PhysicsMaterials/EquipmentCase",
+      "static_friction": 0.6499999761581421,
+      "dynamic_friction": 0.5,
+      "restitution": 0.009999999776482582,
+      "provenance": "estimated, not material-tested"
+    },
+    {
+      "prim_path": "/PhysicsMaterials/FixedFurniture",
+      "static_friction": 0.6000000238418579,
+      "dynamic_friction": 0.44999998807907104,
+      "restitution": 0.0,
+      "provenance": "estimated, not material-tested"
+    },
+    {
+      "prim_path": "/PhysicsMaterials/Floor",
+      "static_friction": 0.800000011920929,
+      "dynamic_friction": 0.6499999761581421,
+      "restitution": 0.0,
+      "provenance": "estimated, not material-tested"
+    },
+    {
+      "prim_path": "/root/Doors/PhysicsMaterial",
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4000000059604645,
+      "restitution": 0.0,
+      "provenance": "estimated, not material-tested"
+    }
+  ],
+  "expected_counts": {
+    "logical_objects": 80,
+    "render_meshes": 701,
+    "static_colliders": 595,
+    "dynamic_bodies": 6,
+    "dynamic_colliders": 6,
+    "objects_by_category": {
+      "monitor": 13,
+      "cardboard_box": 4,
+      "computer_mouse": 3,
+      "table": 13,
+      "cabinet": 3,
+      "chair": 14,
+      "storage_stand": 1,
+      "storage_rack": 1,
+      "equipment_case": 3,
+      "keyboard": 6,
+      "desktop_pc": 2,
+      "cup": 6,
+      "wall": 1,
+      "floor": 1,
+      "fire_safety_box": 1,
+      "laptop": 2,
+      "electrical_box": 1,
+      "door_frame": 2,
+      "door_leaf": 3
+    }
+  },
+  "physical_parameters_status": "estimated; fixed bodies have no finite dynamic mass"
+}

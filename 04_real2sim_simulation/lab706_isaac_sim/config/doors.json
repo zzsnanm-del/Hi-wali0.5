@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "revision": "1.1.0",
+  "up_axis": "Z",
+  "units": "m / kg / deg",
+  "description": "Three independently hinged, inward-swinging door leaves; source wall holes unchanged.",
+  "measurements": {
+    "single_inner_frame_clear_width_m": 0.975,
+    "double_inner_frame_total_clear_width_m": 1.68,
+    "door_height_status": "point-cloud estimate; not site measured",
+    "hinge_hand_and_opening_direction": "assumed inward, single right-handed; adjustable",
+    "panel_thickness_and_mass": "engineering estimates; not measured",
+    "hinge_mount": "face-mounted on room side; at 90 degrees leaves clear the measured rectangular opening",
+    "double_door_limit_reason": "90-degree stops avoid the nearby side wall and preserve a clear opening."
+  },
+  "materials": {
+    "single_panel": {
+      "srgb_hex": "#A98661",
+      "roughness": 0.75
+    },
+    "double_panel": {
+      "srgb_hex": "#71908E",
+      "roughness": 0.78
+    },
+    "frame": {
+      "srgb_hex": "#4B5660",
+      "roughness": 0.8
+    },
+    "hardware": {
+      "srgb_hex": "#263139",
+      "roughness": 0.45
+    }
+  },
+  "physics_material": {
+    "static_friction": 0.5,
+    "dynamic_friction": 0.4,
+    "restitution": 0.0
+  },
+  "actuation": {
+    "open_angle_deg": 90.0,
+    "servo_stiffness": 120.0,
+    "servo_damping": 45.0,
+    "servo_max_torque_nm": 45.0,
+    "passive_damping": 2.0,
+    "passive_max_torque_nm": 5.0,
+    "default_mode": "passive, pushable hinge",
+    "contact_offset_m": 0.002,
+    "rest_offset_m": 0.0
+  },
+  "openings": [
+    {
+      "id": "DOUBLE",
+      "kind": "double",
+      "frame_id": "DOOR_DOUBLE_FRAME",
+      "x_min_m": -4.491567377294353,
+      "x_max_m": -2.8115673772943532,
+      "clear_width_m": 1.68,
+      "height_m": 2.114065323696731,
+      "wall_inner_y_m": 3.7444355832675185,
+      "wall_thickness_m": 0.15375020535976222,
+      "leaf_ids": [
+        "DOOR_DOUBLE_LEFT_LEAF",
+        "DOOR_DOUBLE_RIGHT_LEAF"
+      ],
+      "anchor_component": null
+    },
+    {
+      "id": "SINGLE",
+      "kind": "single",
+      "frame_id": "DOOR_SINGLE_FRAME",
+      "x_min_m": 2.2194589053544043,
+      "x_max_m": 3.194458905354404,
+      "clear_width_m": 0.975,
+      "height_m": 2.114065323696731,
+      "wall_inner_y_m": 3.7444355832675185,
+      "wall_thickness_m": 0.15375020535976222,
+      "leaf_ids": [
+        "DOOR_SINGLE_LEAF"
+      ],
+      "anchor_component": "RightJamb"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "DOOR_DOUBLE_LEFT_LEAF",
+      "opening_id": "DOUBLE",
+      "frame_id": "DOOR_DOUBLE_FRAME",
+      "hinge_position_m": [
+        -4.513567377294353,
+        3.7194355832675186,
+        0.0
+      ],
+      "panel_side": 1,
+      "opening_sign": -1,
+      "width_m": 0.8580000000000001,
+      "height_m": 2.094065323696731,
+      "thickness_m": 0.04,
+      "bottom_gap_m": 0.012,
+      "mass_kg": 18.0,
+      "limits_deg": [
+        -90.0,
+        0.0
+      ],
+      "joint_path": "/root/Doors/Joints/DOOR_DOUBLE_LEFT_LEAF",
+      "body_path": "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF",
+      "closed_orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_material": "double_panel"
+    },
+    {
+      "id": "DOOR_DOUBLE_RIGHT_LEAF",
+      "opening_id": "DOUBLE",
+      "frame_id": "DOOR_DOUBLE_FRAME",
+      "hinge_position_m": [
+        -2.7895673772943534,
+        3.7194355832675186,
+        0.0
+      ],
+      "panel_side": -1,
+      "opening_sign": 1,
+      "width_m": 0.8579999999999997,
+      "height_m": 2.094065323696731,
+      "thickness_m": 0.04,
+      "bottom_gap_m": 0.012,
+      "mass_kg": 18.0,
+      "limits_deg": [
+        0.0,
+        90.0
+      ],
+      "joint_path": "/root/Doors/Joints/DOOR_DOUBLE_RIGHT_LEAF",
+      "body_path": "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF",
+      "closed_orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_material": "double_panel"
+    },
+    {
+      "id": "DOOR_SINGLE_LEAF",
+      "opening_id": "SINGLE",
+      "frame_id": "DOOR_SINGLE_FRAME",
+      "hinge_position_m": [
+        3.2164589053544037,
+        3.7194355832675186,
+        0.0
+      ],
+      "panel_side": -1,
+      "opening_sign": 1,
+      "width_m": 0.9909999999999997,
+      "height_m": 2.094065323696731,
+      "thickness_m": 0.04,
+      "bottom_gap_m": 0.012,
+      "mass_kg": 22.0,
+      "limits_deg": [
+        0.0,
+        100.0
+      ],
+      "joint_path": "/root/Doors/Joints/DOOR_SINGLE_LEAF",
+      "body_path": "/root/Doors/Leaves/DOOR_SINGLE_LEAF",
+      "closed_orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_material": "single_panel"
+    }
+  ]
+}

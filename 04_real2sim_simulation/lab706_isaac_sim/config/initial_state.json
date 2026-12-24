@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "pose_frame": "world",
+  "quaternion_order": "wxyz",
+  "reset_time_s": 0.0,
+  "objects": [
+    {
+      "id": "BLACK_CASE_01",
+      "prim_path": "/root/BLACK_CASE_01/BLACK_CASE_01_Body",
+      "position_m": [
+        2.9649999141693115,
+        -1.3450000286102295,
+        0.18000000715255737
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motion_model": "free_rigid_body"
+    },
+    {
+      "id": "BLACK_CASE_02",
+      "prim_path": "/root/BLACK_CASE_02/BLACK_CASE_02_Body",
+      "position_m": [
+        2.934999942779541,
+        -0.699999988079071,
+        0.1899999976158142
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motion_model": "free_rigid_body"
+    },
+    {
+      "id": "BLACK_CASE_03",
+      "prim_path": "/root/BLACK_CASE_03/BLACK_CASE_03_Body",
+      "position_m": [
+        3.2300000190734863,
+        -0.22499999403953552,
+        0.15000000596046448
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motion_model": "free_rigid_body"
+    },
+    {
+      "id": "DOOR_DOUBLE_LEFT_LEAF",
+      "prim_path": "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF",
+      "position_m": [
+        -4.513567377294353,
+        3.7194355832675186,
+        0.0
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motion_model": "hinged",
+      "joint_path": "/root/Doors/Joints/DOOR_DOUBLE_LEFT_LEAF"
+    },
+    {
+      "id": "DOOR_DOUBLE_RIGHT_LEAF",
+      "prim_path": "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF",
+      "position_m": [
+        -2.7895673772943534,
+        3.7194355832675186,
+        0.0
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motion_model": "hinged",
+      "joint_path": "/root/Doors/Joints/DOOR_DOUBLE_RIGHT_LEAF"
+    },
+    {
+      "id": "DOOR_SINGLE_LEAF",
+      "prim_path": "/root/Doors/Leaves/DOOR_SINGLE_LEAF",
+      "position_m": [
+        3.2164589053544037,
+        3.7194355832675186,
+        0.0
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motion_model": "hinged",
+      "joint_path": "/root/Doors/Joints/DOOR_SINGLE_LEAF"
+    }
+  ]
+}

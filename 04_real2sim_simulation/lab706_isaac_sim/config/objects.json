@@ -1,0 +1,3541 @@
+{
+  "schema_version": "1.0.0",
+  "units": "m",
+  "summary": {
+    "logical_objects": 80,
+    "render_meshes": 701,
+    "static_colliders": 595,
+    "dynamic_bodies": 6,
+    "dynamic_colliders": 6,
+    "objects_by_category": {
+      "monitor": 13,
+      "cardboard_box": 4,
+      "computer_mouse": 3,
+      "table": 13,
+      "cabinet": 3,
+      "chair": 14,
+      "storage_stand": 1,
+      "storage_rack": 1,
+      "equipment_case": 3,
+      "keyboard": 6,
+      "desktop_pc": 2,
+      "cup": 6,
+      "wall": 1,
+      "floor": 1,
+      "fire_safety_box": 1,
+      "laptop": 2,
+      "electrical_box": 1,
+      "door_frame": 2,
+      "door_leaf": 3
+    }
+  },
+  "objects": [
+    {
+      "id": "706_Room_Walls",
+      "category": "wall",
+      "motion": "static",
+      "components": [
+        "/root/_706_Room_Walls/MetricSurvey_wall_001"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -4.758417129516602,
+          4.577211856842041
+        ],
+        [
+          -4.890056133270264,
+          3.898185968399048
+        ],
+        [
+          0.0,
+          3.94901704788208
+        ]
+      ],
+      "bounding_dimensions_m": [
+        9.335628986358643,
+        8.788242101669312,
+        3.94901704788208
+      ],
+      "mesh_count": 1,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "BLACK_CASE_01",
+      "category": "equipment_case",
+      "motion": "dynamic",
+      "components": [
+        "/root/BLACK_CASE_01/BLACK_CASE_01_Body/Cube_358",
+        "/root/BLACK_CASE_01/BLACK_CASE_01_Body/BLACK_CASE_01_Lid_Seam/Cube_359",
+        "/root/BLACK_CASE_01/BLACK_CASE_01_Body/BLACK_CASE_01_Handle/Cube_360"
+      ],
+      "mass_kg": 5.0,
+      "rigid_body_prim": "/root/BLACK_CASE_01/BLACK_CASE_01_Body",
+      "world_bounds_m": [
+        [
+          2.8099999129772186,
+          3.1199999153614044
+        ],
+        [
+          -1.6680000387132168,
+          -1.0400000214576721
+        ],
+        [
+          0.0,
+          0.36000001430511475
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.3100000023841858,
+        0.6280000172555447,
+        0.36000001430511475
+      ],
+      "mesh_count": 3,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/EquipmentCase"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "estimated",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "BLACK_CASE_02",
+      "category": "equipment_case",
+      "motion": "dynamic",
+      "components": [
+        "/root/BLACK_CASE_02/BLACK_CASE_02_Body/Cube_361",
+        "/root/BLACK_CASE_02/BLACK_CASE_02_Body/BLACK_CASE_02_Lid_Seam/Cube_362",
+        "/root/BLACK_CASE_02/BLACK_CASE_02_Body/BLACK_CASE_02_Handle/Cube_363"
+      ],
+      "mass_kg": 3.0,
+      "rigid_body_prim": "/root/BLACK_CASE_02/BLACK_CASE_02_Body",
+      "world_bounds_m": [
+        [
+          2.8199999406933784,
+          3.0499999448657036
+        ],
+        [
+          -0.8979999981820583,
+          -0.5199999809265137
+        ],
+        [
+          0.0,
+          0.3799999952316284
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.23000000417232513,
+        0.37800001725554466,
+        0.3799999952316284
+      ],
+      "mesh_count": 3,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/EquipmentCase"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "estimated",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "BLACK_CASE_03",
+      "category": "equipment_case",
+      "motion": "dynamic",
+      "components": [
+        "/root/BLACK_CASE_03/BLACK_CASE_03_Body/Cube_364",
+        "/root/BLACK_CASE_03/BLACK_CASE_03_Body/BLACK_CASE_03_Lid_Seam/Cube_365",
+        "/root/BLACK_CASE_03/BLACK_CASE_03_Body/BLACK_CASE_03_Handle/Cube_366"
+      ],
+      "mass_kg": 6.0,
+      "rigid_body_prim": "/root/BLACK_CASE_03/BLACK_CASE_03_Body",
+      "world_bounds_m": [
+        [
+          2.9900000244379044,
+          3.4700000137090683
+        ],
+        [
+          -0.417999979108572,
+          -0.04999999701976776
+        ],
+        [
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.47999998927116394,
+        0.36799998208880424,
+        0.30000001192092896
+      ],
+      "mesh_count": 3,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/EquipmentCase"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "estimated",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CABINET_01",
+      "category": "cabinet",
+      "motion": "static",
+      "components": [
+        "/root/CABINET_01/CABINET_01_Lower_Door_L/Cube_117",
+        "/root/CABINET_01/CABINET_01_Door_Frame_L_right/Cube_120",
+        "/root/CABINET_01/CABINET_01_Case_Right/Cube_110",
+        "/root/CABINET_01/CABINET_01_Handle_R_Upper/Cylinder_002",
+        "/root/CABINET_01/CABINET_01_Door_Frame_R_right/Cube_126",
+        "/root/CABINET_01/CABINET_01_Upper_Shelf_1_35/Cube_115",
+        "/root/CABINET_01/CABINET_01_Plinth__1/Cube_129",
+        "/root/CABINET_01/CABINET_01_Upper_Shelf_1_68/Cube_116",
+        "/root/CABINET_01/CABINET_01_Plinth_1/Cube_130",
+        "/root/CABINET_01/CABINET_01_Upper_Glass_R/Cube_124",
+        "/root/CABINET_01/CABINET_01_Case_Bottom/Cube_112",
+        "/root/CABINET_01/CABINET_01_Handle_R_Lower/Cylinder_003",
+        "/root/CABINET_01/CABINET_01_Handle_L_Upper/Cylinder",
+        "/root/CABINET_01/CABINET_01_Lower_Door_R/Cube_123",
+        "/root/CABINET_01/CABINET_01_Handle_L_Lower/Cylinder_001",
+        "/root/CABINET_01/CABINET_01_Door_Frame_L_left/Cube_119",
+        "/root/CABINET_01/CABINET_01_Door_Frame_R_top/Cube_127",
+        "/root/CABINET_01/CABINET_01_Middle_Shelf/Cube_114",
+        "/root/CABINET_01/CABINET_01_Door_Frame_R_bottom/Cube_128",
+        "/root/CABINET_01/CABINET_01_Case_Top/Cube_111",
+        "/root/CABINET_01/CABINET_01_Case_Back/Cube_113",
+        "/root/CABINET_01/CABINET_01_Door_Frame_R_left/Cube_125",
+        "/root/CABINET_01/CABINET_01_Case_Left/Cube_109",
+        "/root/CABINET_01/CABINET_01_Door_Frame_L_top/Cube_121",
+        "/root/CABINET_01/CABINET_01_Upper_Glass_L/Cube_118",
+        "/root/CABINET_01/CABINET_01_Door_Frame_L_bottom/Cube_122"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.6934431701022343,
+          4.423461935931527
+        ],
+        [
+          1.019569516181788,
+          2.0504307746887256
+        ],
+        [
+          0.0,
+          1.9700000286102295
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.7300187658292923,
+        1.0308612585069377,
+        1.9700000286102295
+      ],
+      "mesh_count": 26,
+      "collider_count": 26,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CABINET_02",
+      "category": "cabinet",
+      "motion": "static",
+      "components": [
+        "/root/CABINET_02/CABINET_02_Door_Frame_L_bottom/Cube_144",
+        "/root/CABINET_02/CABINET_02_Door_Frame_R_right/Cube_148",
+        "/root/CABINET_02/CABINET_02_Upper_Shelf_1_35/Cube_137",
+        "/root/CABINET_02/CABINET_02_Case_Bottom/Cube_134",
+        "/root/CABINET_02/CABINET_02_Door_Frame_R_left/Cube_147",
+        "/root/CABINET_02/CABINET_02_Case_Top/Cube_133",
+        "/root/CABINET_02/CABINET_02_Upper_Glass_L/Cube_140",
+        "/root/CABINET_02/CABINET_02_Middle_Shelf/Cube_136",
+        "/root/CABINET_02/CABINET_02_Lower_Door_R/Cube_145",
+        "/root/CABINET_02/CABINET_02_Door_Frame_L_right/Cube_142",
+        "/root/CABINET_02/CABINET_02_Handle_L_Lower/Cylinder_005",
+        "/root/CABINET_02/CABINET_02_Upper_Glass_R/Cube_146",
+        "/root/CABINET_02/CABINET_02_Case_Left/Cube_131",
+        "/root/CABINET_02/CABINET_02_Lower_Door_L/Cube_139",
+        "/root/CABINET_02/CABINET_02_Handle_R_Lower/Cylinder_007",
+        "/root/CABINET_02/CABINET_02_Handle_L_Upper/Cylinder_004",
+        "/root/CABINET_02/CABINET_02_Door_Frame_L_left/Cube_141",
+        "/root/CABINET_02/CABINET_02_Handle_R_Upper/Cylinder_006",
+        "/root/CABINET_02/CABINET_02_Door_Frame_R_bottom/Cube_150",
+        "/root/CABINET_02/CABINET_02_Case_Back/Cube_135",
+        "/root/CABINET_02/CABINET_02_Plinth_1/Cube_152",
+        "/root/CABINET_02/CABINET_02_Plinth__1/Cube_151",
+        "/root/CABINET_02/CABINET_02_Upper_Shelf_1_68/Cube_138",
+        "/root/CABINET_02/CABINET_02_Case_Right/Cube_132",
+        "/root/CABINET_02/CABINET_02_Door_Frame_L_top/Cube_143",
+        "/root/CABINET_02/CABINET_02_Door_Frame_R_top/Cube_149"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -4.604667031075163,
+          -4.040328228378513
+        ],
+        [
+          -3.6303486228001893,
+          -2.6290650963770568
+        ],
+        [
+          0.0,
+          1.9700000286102295
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5643388026966498,
+        1.0012835264231326,
+        1.9700000286102295
+      ],
+      "mesh_count": 26,
+      "collider_count": 26,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CABINET_03",
+      "category": "cabinet",
+      "motion": "static",
+      "components": [
+        "/root/CABINET_03/CABINET_03_Lower_Case_Back/Cube_157",
+        "/root/CABINET_03/CABINET_03_Upper_Door_1/Cube_168",
+        "/root/CABINET_03/CABINET_03_Lower_Case_Left/Cube_153",
+        "/root/CABINET_03/CABINET_03_Upper_Case_Top/Cube_160",
+        "/root/CABINET_03/CABINET_03_Upper_Door__1/Cube_167",
+        "/root/CABINET_03/CABINET_03_Drawer_Handle_4/Cylinder_011",
+        "/root/CABINET_03/CABINET_03_Drawer_Handle_1/Cylinder_008",
+        "/root/CABINET_03/CABINET_03_Lower_Case_Bottom/Cube_156",
+        "/root/CABINET_03/CABINET_03_Drawer_Handle_2/Cylinder_009",
+        "/root/CABINET_03/CABINET_03_Drawer_Handle_3/Cylinder_010",
+        "/root/CABINET_03/CABINET_03_Upper_Case_Left/Cube_158",
+        "/root/CABINET_03/CABINET_03_Drawer_1/Cube_163",
+        "/root/CABINET_03/CABINET_03_Lower_Case_Top/Cube_155",
+        "/root/CABINET_03/CABINET_03_Drawer_2/Cube_164",
+        "/root/CABINET_03/CABINET_03_Lower_Case_Right/Cube_154",
+        "/root/CABINET_03/CABINET_03_Toe_Platform/Cube_169",
+        "/root/CABINET_03/CABINET_03_Drawer_3/Cube_165",
+        "/root/CABINET_03/CABINET_03_Upper_Case_Bottom/Cube_161",
+        "/root/CABINET_03/CABINET_03_Upper_Case_Back/Cube_162",
+        "/root/CABINET_03/CABINET_03_Upper_Case_Right/Cube_159",
+        "/root/CABINET_03/CABINET_03_Upper_Handle_1/Cylinder_013",
+        "/root/CABINET_03/CABINET_03_Upper_Handle__1/Cylinder_012",
+        "/root/CABINET_03/CABINET_03_Drawer_4/Cube_166"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.4879712321617213,
+          4.423461331854906
+        ],
+        [
+          -0.09066745638847645,
+          1.0194673538209233
+        ],
+        [
+          0.0,
+          2.3000000417232513
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.9354900996931845,
+        1.1101348102093997,
+        2.3000000417232513
+      ],
+      "mesh_count": 23,
+      "collider_count": 23,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_01",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_01/CHAIR_01_Base_Spoke_3/Cylinder_024",
+        "/root/CHAIR_01/CHAIR_01_Arm_Pad_1/Cube_172",
+        "/root/CHAIR_01/CHAIR_01_Backrest/CHAIR_01_Back",
+        "/root/CHAIR_01/CHAIR_01_Back_Rail__1/Cylinder_014",
+        "/root/CHAIR_01/CHAIR_01_Base_Spoke_1/Cylinder_020",
+        "/root/CHAIR_01/CHAIR_01_Base_Spoke_4/Cylinder_026",
+        "/root/CHAIR_01/CHAIR_01_Back_Rail_1/Cylinder_015",
+        "/root/CHAIR_01/CHAIR_01_Caster_2/Cylinder_023",
+        "/root/CHAIR_01/CHAIR_01_Gas_Lift/Cylinder_016",
+        "/root/CHAIR_01/CHAIR_01_Caster_3/Cylinder_025",
+        "/root/CHAIR_01/CHAIR_01_Seat/Cube_170",
+        "/root/CHAIR_01/CHAIR_01_Caster_0/Cylinder_019",
+        "/root/CHAIR_01/CHAIR_01_Lift_Housing/Cylinder_017",
+        "/root/CHAIR_01/CHAIR_01_Base_Spoke_0/Cylinder_018",
+        "/root/CHAIR_01/CHAIR_01_Base_Spoke_2/Cylinder_022",
+        "/root/CHAIR_01/CHAIR_01_Arm_Post__1/Cylinder_028",
+        "/root/CHAIR_01/CHAIR_01_Arm_Post_1/Cylinder_029",
+        "/root/CHAIR_01/CHAIR_01_Caster_4/Cylinder_027",
+        "/root/CHAIR_01/CHAIR_01_Arm_Pad__1/Cube_171",
+        "/root/CHAIR_01/CHAIR_01_Caster_1/Cylinder_021"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.534168551421813,
+          -1.9565943580821792
+        ],
+        [
+          0.8843230955948784,
+          1.4632734285660927
+        ],
+        [
+          -3.2346420458795323e-09,
+          0.9399999976158142
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5775741933396337,
+        0.5789503329712142,
+        0.9400000008504562
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_02",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_02/CHAIR_02_Caster_4/Cylinder_043",
+        "/root/CHAIR_02/CHAIR_02_Gas_Lift/Cylinder_032",
+        "/root/CHAIR_02/CHAIR_02_Caster_0/Cylinder_035",
+        "/root/CHAIR_02/CHAIR_02_Arm_Post__1/Cylinder_044",
+        "/root/CHAIR_02/CHAIR_02_Arm_Pad_1/Cube_175",
+        "/root/CHAIR_02/CHAIR_02_Caster_1/Cylinder_037",
+        "/root/CHAIR_02/CHAIR_02_Arm_Pad__1/Cube_174",
+        "/root/CHAIR_02/CHAIR_02_Seat/Cube_173",
+        "/root/CHAIR_02/CHAIR_02_Base_Spoke_0/Cylinder_034",
+        "/root/CHAIR_02/CHAIR_02_Arm_Post_1/Cylinder_045",
+        "/root/CHAIR_02/CHAIR_02_Backrest/CHAIR_02_Back",
+        "/root/CHAIR_02/CHAIR_02_Base_Spoke_2/Cylinder_038",
+        "/root/CHAIR_02/CHAIR_02_Back_Rail_1/Cylinder_031",
+        "/root/CHAIR_02/CHAIR_02_Caster_2/Cylinder_039",
+        "/root/CHAIR_02/CHAIR_02_Base_Spoke_1/Cylinder_036",
+        "/root/CHAIR_02/CHAIR_02_Base_Spoke_3/Cylinder_040",
+        "/root/CHAIR_02/CHAIR_02_Lift_Housing/Cylinder_033",
+        "/root/CHAIR_02/CHAIR_02_Caster_3/Cylinder_041",
+        "/root/CHAIR_02/CHAIR_02_Back_Rail__1/Cylinder_030",
+        "/root/CHAIR_02/CHAIR_02_Base_Spoke_4/Cylinder_042"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.513686964591906,
+          -1.974142415919876
+        ],
+        [
+          -0.4229782386972656,
+          0.12034824539996644
+        ],
+        [
+          -6.739626147413615e-09,
+          1.1050000190734863
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5395445486720303,
+        0.543326484097232,
+        1.1050000258131125
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_03",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_03/CHAIR_03_Base_Spoke_3/Cylinder_056",
+        "/root/CHAIR_03/CHAIR_03_Caster_0/Cylinder_051",
+        "/root/CHAIR_03/CHAIR_03_Backrest/CHAIR_03_Back",
+        "/root/CHAIR_03/CHAIR_03_Base_Spoke_0/Cylinder_050",
+        "/root/CHAIR_03/CHAIR_03_Base_Spoke_4/Cylinder_058",
+        "/root/CHAIR_03/CHAIR_03_Arm_Post__1/Cylinder_060",
+        "/root/CHAIR_03/CHAIR_03_Arm_Post_1/Cylinder_061",
+        "/root/CHAIR_03/CHAIR_03_Base_Spoke_1/Cylinder_052",
+        "/root/CHAIR_03/CHAIR_03_Arm_Pad__1/Cube_177",
+        "/root/CHAIR_03/CHAIR_03_Caster_1/Cylinder_053",
+        "/root/CHAIR_03/CHAIR_03_Seat/Cube_176",
+        "/root/CHAIR_03/CHAIR_03_Arm_Pad_1/Cube_178",
+        "/root/CHAIR_03/CHAIR_03_Lift_Housing/Cylinder_049",
+        "/root/CHAIR_03/CHAIR_03_Back_Rail__1/Cylinder_046",
+        "/root/CHAIR_03/CHAIR_03_Caster_2/Cylinder_055",
+        "/root/CHAIR_03/CHAIR_03_Base_Spoke_2/Cylinder_054",
+        "/root/CHAIR_03/CHAIR_03_Back_Rail_1/Cylinder_047",
+        "/root/CHAIR_03/CHAIR_03_Caster_4/Cylinder_059",
+        "/root/CHAIR_03/CHAIR_03_Gas_Lift/Cylinder_048",
+        "/root/CHAIR_03/CHAIR_03_Caster_3/Cylinder_057"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.364816532261568,
+          -1.7734353236961045
+        ],
+        [
+          -1.8561105890096283,
+          -1.2650572014743608
+        ],
+        [
+          -3.900566549337614e-09,
+          1.0199999809265137
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5913812085654635,
+        0.5910533875352675,
+        1.0199999848270802
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_04",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_04/CHAIR_04_Caster_0/Cylinder_067",
+        "/root/CHAIR_04/CHAIR_04_Gas_Lift/Cylinder_064",
+        "/root/CHAIR_04/CHAIR_04_Back_Rail_1/Cylinder_063",
+        "/root/CHAIR_04/CHAIR_04_Base_Spoke_3/Cylinder_072",
+        "/root/CHAIR_04/CHAIR_04_Backrest/CHAIR_04_Back",
+        "/root/CHAIR_04/CHAIR_04_Base_Spoke_0/Cylinder_066",
+        "/root/CHAIR_04/CHAIR_04_Lift_Housing/Cylinder_065",
+        "/root/CHAIR_04/CHAIR_04_Base_Spoke_4/Cylinder_074",
+        "/root/CHAIR_04/CHAIR_04_Caster_2/Cylinder_071",
+        "/root/CHAIR_04/CHAIR_04_Caster_4/Cylinder_075",
+        "/root/CHAIR_04/CHAIR_04_Base_Spoke_1/Cylinder_068",
+        "/root/CHAIR_04/CHAIR_04_Arm_Post__1/Cylinder_076",
+        "/root/CHAIR_04/CHAIR_04_Arm_Pad_1/Cube_181",
+        "/root/CHAIR_04/CHAIR_04_Caster_3/Cylinder_073",
+        "/root/CHAIR_04/CHAIR_04_Arm_Pad__1/Cube_180",
+        "/root/CHAIR_04/CHAIR_04_Seat/Cube_179",
+        "/root/CHAIR_04/CHAIR_04_Caster_1/Cylinder_069",
+        "/root/CHAIR_04/CHAIR_04_Back_Rail__1/Cylinder_062",
+        "/root/CHAIR_04/CHAIR_04_Arm_Post_1/Cylinder_077",
+        "/root/CHAIR_04/CHAIR_04_Base_Spoke_2/Cylinder_070"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.798421807305225,
+          -3.257403123310639
+        ],
+        [
+          0.5309135872534259,
+          1.0727645486096415
+        ],
+        [
+          -3.900566549337614e-09,
+          0.9599999785423279
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5410186839945861,
+        0.5418509613562157,
+        0.9599999824428944
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_05",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_05/CHAIR_05_Base_Spoke_3/Cylinder_088",
+        "/root/CHAIR_05/CHAIR_05_Arm_Pad_1/Cube_184",
+        "/root/CHAIR_05/CHAIR_05_Backrest/CHAIR_05_Back",
+        "/root/CHAIR_05/CHAIR_05_Back_Rail__1/Cylinder_078",
+        "/root/CHAIR_05/CHAIR_05_Base_Spoke_4/Cylinder_090",
+        "/root/CHAIR_05/CHAIR_05_Back_Rail_1/Cylinder_079",
+        "/root/CHAIR_05/CHAIR_05_Caster_2/Cylinder_087",
+        "/root/CHAIR_05/CHAIR_05_Gas_Lift/Cylinder_080",
+        "/root/CHAIR_05/CHAIR_05_Caster_3/Cylinder_089",
+        "/root/CHAIR_05/CHAIR_05_Seat/Cube_182",
+        "/root/CHAIR_05/CHAIR_05_Caster_0/Cylinder_083",
+        "/root/CHAIR_05/CHAIR_05_Lift_Housing/Cylinder_081",
+        "/root/CHAIR_05/CHAIR_05_Base_Spoke_0/Cylinder_082",
+        "/root/CHAIR_05/CHAIR_05_Caster_4/Cylinder_091",
+        "/root/CHAIR_05/CHAIR_05_Base_Spoke_2/Cylinder_086",
+        "/root/CHAIR_05/CHAIR_05_Arm_Post_1/Cylinder_093",
+        "/root/CHAIR_05/CHAIR_05_Arm_Post__1/Cylinder_092",
+        "/root/CHAIR_05/CHAIR_05_Base_Spoke_1/Cylinder_084",
+        "/root/CHAIR_05/CHAIR_05_Arm_Pad__1/Cube_183",
+        "/root/CHAIR_05/CHAIR_05_Caster_1/Cylinder_085"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.773510880028433,
+          -3.2271157348693733
+        ],
+        [
+          -0.7827319710167001,
+          -0.26501067686856866
+        ],
+        [
+          -3.23464234425197e-09,
+          0.8999999761581421
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5463951451590598,
+        0.5177212941481315,
+        0.8999999793927844
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_06",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_06/CHAIR_06_Caster_0/Cylinder_099",
+        "/root/CHAIR_06/CHAIR_06_Caster_4/Cylinder_107",
+        "/root/CHAIR_06/CHAIR_06_Gas_Lift/Cylinder_096",
+        "/root/CHAIR_06/CHAIR_06_Arm_Post__1/Cylinder_108",
+        "/root/CHAIR_06/CHAIR_06_Backrest/CHAIR_06_Back",
+        "/root/CHAIR_06/CHAIR_06_Arm_Pad__1/Cube_186",
+        "/root/CHAIR_06/CHAIR_06_Seat/Cube_185",
+        "/root/CHAIR_06/CHAIR_06_Caster_1/Cylinder_101",
+        "/root/CHAIR_06/CHAIR_06_Base_Spoke_0/Cylinder_098",
+        "/root/CHAIR_06/CHAIR_06_Base_Spoke_2/Cylinder_102",
+        "/root/CHAIR_06/CHAIR_06_Caster_2/Cylinder_103",
+        "/root/CHAIR_06/CHAIR_06_Base_Spoke_1/Cylinder_100",
+        "/root/CHAIR_06/CHAIR_06_Back_Rail_1/Cylinder_095",
+        "/root/CHAIR_06/CHAIR_06_Base_Spoke_3/Cylinder_104",
+        "/root/CHAIR_06/CHAIR_06_Arm_Pad_1/Cube_187",
+        "/root/CHAIR_06/CHAIR_06_Caster_3/Cylinder_105",
+        "/root/CHAIR_06/CHAIR_06_Arm_Post_1/Cylinder_109",
+        "/root/CHAIR_06/CHAIR_06_Back_Rail__1/Cylinder_094",
+        "/root/CHAIR_06/CHAIR_06_Lift_Housing/Cylinder_097",
+        "/root/CHAIR_06/CHAIR_06_Base_Spoke_4/Cylinder_106"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.7878085815037994,
+          -3.2161788458597123
+        ],
+        [
+          -2.1457819166731955,
+          -1.5585011886684974
+        ],
+        [
+          -3.23464234425197e-09,
+          0.9700000286102295
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5716297356440871,
+        0.5872807280046981,
+        0.9700000318448718
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_07",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_07/CHAIR_07_Base_Spoke_3/Cylinder_120",
+        "/root/CHAIR_07/CHAIR_07_Base_Spoke_1/Cylinder_116",
+        "/root/CHAIR_07/CHAIR_07_Backrest/CHAIR_07_Back",
+        "/root/CHAIR_07/CHAIR_07_Back_Rail__1/Cylinder_110",
+        "/root/CHAIR_07/CHAIR_07_Base_Spoke_4/Cylinder_122",
+        "/root/CHAIR_07/CHAIR_07_Arm_Pad_1/Cube_190",
+        "/root/CHAIR_07/CHAIR_07_Back_Rail_1/Cylinder_111",
+        "/root/CHAIR_07/CHAIR_07_Caster_2/Cylinder_119",
+        "/root/CHAIR_07/CHAIR_07_Gas_Lift/Cylinder_112",
+        "/root/CHAIR_07/CHAIR_07_Caster_3/Cylinder_121",
+        "/root/CHAIR_07/CHAIR_07_Caster_0/Cylinder_115",
+        "/root/CHAIR_07/CHAIR_07_Seat/Cube_188",
+        "/root/CHAIR_07/CHAIR_07_Lift_Housing/Cylinder_113",
+        "/root/CHAIR_07/CHAIR_07_Base_Spoke_0/Cylinder_114",
+        "/root/CHAIR_07/CHAIR_07_Arm_Post_1/Cylinder_125",
+        "/root/CHAIR_07/CHAIR_07_Base_Spoke_2/Cylinder_118",
+        "/root/CHAIR_07/CHAIR_07_Arm_Post__1/Cylinder_124",
+        "/root/CHAIR_07/CHAIR_07_Caster_4/Cylinder_123",
+        "/root/CHAIR_07/CHAIR_07_Arm_Pad__1/Cube_189",
+        "/root/CHAIR_07/CHAIR_07_Caster_1/Cylinder_117"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.8367141000709373,
+          -1.2627539889798858
+        ],
+        [
+          -4.203870897656421,
+          -3.613945403302836
+        ],
+        [
+          -3.23464234425197e-09,
+          0.9700000286102295
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5739601110910515,
+        0.5899254943535852,
+        0.9700000318448718
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_08",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_08/CHAIR_08_Caster_4/Cylinder_139",
+        "/root/CHAIR_08/CHAIR_08_Gas_Lift/Cylinder_128",
+        "/root/CHAIR_08/CHAIR_08_Caster_0/Cylinder_131",
+        "/root/CHAIR_08/CHAIR_08_Arm_Post__1/Cylinder_140",
+        "/root/CHAIR_08/CHAIR_08_Arm_Pad_1/Cube_193",
+        "/root/CHAIR_08/CHAIR_08_Caster_1/Cylinder_133",
+        "/root/CHAIR_08/CHAIR_08_Arm_Pad__1/Cube_192",
+        "/root/CHAIR_08/CHAIR_08_Arm_Post_1/Cylinder_141",
+        "/root/CHAIR_08/CHAIR_08_Base_Spoke_0/Cylinder_130",
+        "/root/CHAIR_08/CHAIR_08_Backrest/CHAIR_08_Back",
+        "/root/CHAIR_08/CHAIR_08_Base_Spoke_2/Cylinder_134",
+        "/root/CHAIR_08/CHAIR_08_Back_Rail_1/Cylinder_127",
+        "/root/CHAIR_08/CHAIR_08_Caster_2/Cylinder_135",
+        "/root/CHAIR_08/CHAIR_08_Seat/Cube_191",
+        "/root/CHAIR_08/CHAIR_08_Base_Spoke_3/Cylinder_136",
+        "/root/CHAIR_08/CHAIR_08_Lift_Housing/Cylinder_129",
+        "/root/CHAIR_08/CHAIR_08_Caster_3/Cylinder_137",
+        "/root/CHAIR_08/CHAIR_08_Back_Rail__1/Cylinder_126",
+        "/root/CHAIR_08/CHAIR_08_Base_Spoke_4/Cylinder_138",
+        "/root/CHAIR_08/CHAIR_08_Base_Spoke_1/Cylinder_132"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.5803895187689352,
+          -0.08049340717659878
+        ],
+        [
+          -4.354362442307421,
+          -3.869767763404514
+        ],
+        [
+          -6.739626147413615e-09,
+          0.9100000262260437
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.4998961115923364,
+        0.4845946789029072,
+        0.9100000329656699
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_09",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_09/CHAIR_09_Base_Spoke_3/Cylinder_152",
+        "/root/CHAIR_09/CHAIR_09_Backrest/CHAIR_09_Back",
+        "/root/CHAIR_09/CHAIR_09_Base_Spoke_0/Cylinder_146",
+        "/root/CHAIR_09/CHAIR_09_Arm_Post_1/Cylinder_157",
+        "/root/CHAIR_09/CHAIR_09_Base_Spoke_4/Cylinder_154",
+        "/root/CHAIR_09/CHAIR_09_Arm_Post__1/Cylinder_156",
+        "/root/CHAIR_09/CHAIR_09_Base_Spoke_1/Cylinder_148",
+        "/root/CHAIR_09/CHAIR_09_Arm_Pad__1/Cube_195",
+        "/root/CHAIR_09/CHAIR_09_Caster_3/Cylinder_153",
+        "/root/CHAIR_09/CHAIR_09_Caster_1/Cylinder_149",
+        "/root/CHAIR_09/CHAIR_09_Seat/Cube_194",
+        "/root/CHAIR_09/CHAIR_09_Arm_Pad_1/Cube_315",
+        "/root/CHAIR_09/CHAIR_09_Lift_Housing/Cylinder_145",
+        "/root/CHAIR_09/CHAIR_09_Back_Rail__1/Cylinder_142",
+        "/root/CHAIR_09/CHAIR_09_Caster_2/Cylinder_151",
+        "/root/CHAIR_09/CHAIR_09_Base_Spoke_2/Cylinder_150",
+        "/root/CHAIR_09/CHAIR_09_Back_Rail_1/Cylinder_143",
+        "/root/CHAIR_09/CHAIR_09_Caster_4/Cylinder_155",
+        "/root/CHAIR_09/CHAIR_09_Gas_Lift/Cylinder_144",
+        "/root/CHAIR_09/CHAIR_09_Caster_0/Cylinder_147"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          0.884145591015126,
+          1.4056830428379343
+        ],
+        [
+          -3.124233936552967,
+          -2.5944589045134965
+        ],
+        [
+          -3.2346424413964844e-09,
+          0.9700000286102295
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5215374518228083,
+        0.5297750320394705,
+        0.9700000318448719
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_10",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_10/CHAIR_10_Caster_0/Cylinder_163",
+        "/root/CHAIR_10/CHAIR_10_Gas_Lift/Cylinder_160",
+        "/root/CHAIR_10/CHAIR_10_Back_Rail_1/Cylinder_159",
+        "/root/CHAIR_10/CHAIR_10_Base_Spoke_3/Cylinder_168",
+        "/root/CHAIR_10/CHAIR_10_Arm_Pad_1/Cube_318",
+        "/root/CHAIR_10/CHAIR_10_Backrest/CHAIR_10_Back",
+        "/root/CHAIR_10/CHAIR_10_Arm_Post_1/Cylinder_173",
+        "/root/CHAIR_10/CHAIR_10_Base_Spoke_0/Cylinder_162",
+        "/root/CHAIR_10/CHAIR_10_Lift_Housing/Cylinder_161",
+        "/root/CHAIR_10/CHAIR_10_Base_Spoke_4/Cylinder_170",
+        "/root/CHAIR_10/CHAIR_10_Base_Spoke_1/Cylinder_164",
+        "/root/CHAIR_10/CHAIR_10_Caster_2/Cylinder_167",
+        "/root/CHAIR_10/CHAIR_10_Caster_4/Cylinder_171",
+        "/root/CHAIR_10/CHAIR_10_Seat/Cube_316",
+        "/root/CHAIR_10/CHAIR_10_Arm_Post__1/Cylinder_172",
+        "/root/CHAIR_10/CHAIR_10_Caster_3/Cylinder_169",
+        "/root/CHAIR_10/CHAIR_10_Arm_Pad__1/Cube_317",
+        "/root/CHAIR_10/CHAIR_10_Caster_1/Cylinder_165",
+        "/root/CHAIR_10/CHAIR_10_Back_Rail__1/Cylinder_158",
+        "/root/CHAIR_10/CHAIR_10_Base_Spoke_2/Cylinder_166"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.7347363308670642,
+          -1.2025987866966423
+        ],
+        [
+          -3.1782585771210927,
+          -2.669731179157587
+        ],
+        [
+          -5.2565161661067905e-09,
+          0.9200000166893005
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5321375441704219,
+        0.5085273979635057,
+        0.9200000219458166
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_11",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_11/CHAIR_11_Base_Spoke_3/Cylinder_358",
+        "/root/CHAIR_11/CHAIR_11_Backrest/CHAIR_11_Back",
+        "/root/CHAIR_11/CHAIR_11_Base_Spoke_0/Cylinder_352",
+        "/root/CHAIR_11/CHAIR_11_Arm_Post_1/Cylinder_363",
+        "/root/CHAIR_11/CHAIR_11_Base_Spoke_4/Cylinder_360",
+        "/root/CHAIR_11/CHAIR_11_Arm_Post__1/Cylinder_362",
+        "/root/CHAIR_11/CHAIR_11_Base_Spoke_1/Cylinder_354",
+        "/root/CHAIR_11/CHAIR_11_Arm_Pad__1/Cube_320",
+        "/root/CHAIR_11/CHAIR_11_Caster_1/Cylinder_355",
+        "/root/CHAIR_11/CHAIR_11_Seat/Cube_319",
+        "/root/CHAIR_11/CHAIR_11_Arm_Pad_1/Cube_321",
+        "/root/CHAIR_11/CHAIR_11_Lift_Housing/Cylinder_351",
+        "/root/CHAIR_11/CHAIR_11_Back_Rail__1/Cylinder_348",
+        "/root/CHAIR_11/CHAIR_11_Caster_2/Cylinder_357",
+        "/root/CHAIR_11/CHAIR_11_Base_Spoke_2/Cylinder_356",
+        "/root/CHAIR_11/CHAIR_11_Back_Rail_1/Cylinder_349",
+        "/root/CHAIR_11/CHAIR_11_Caster_4/Cylinder_361",
+        "/root/CHAIR_11/CHAIR_11_Caster_0/Cylinder_353",
+        "/root/CHAIR_11/CHAIR_11_Gas_Lift/Cylinder_350",
+        "/root/CHAIR_11/CHAIR_11_Caster_3/Cylinder_359"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.6735509939291594,
+          -0.17288160587097362
+        ],
+        [
+          -3.3909134651821016,
+          -2.89936873476252
+        ],
+        [
+          -5.256516791932251e-09,
+          0.949999988079071
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5006693880581858,
+        0.49154473041958147,
+        0.9499999933355878
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_12",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_12/CHAIR_12_Caster_0/Cylinder_369",
+        "/root/CHAIR_12/CHAIR_12_Caster_2/Cylinder_373",
+        "/root/CHAIR_12/CHAIR_12_Gas_Lift/Cylinder_366",
+        "/root/CHAIR_12/CHAIR_12_Base_Spoke_3/Cylinder_374",
+        "/root/CHAIR_12/CHAIR_12_Backrest/CHAIR_12_Back",
+        "/root/CHAIR_12/CHAIR_12_Base_Spoke_0/Cylinder_368",
+        "/root/CHAIR_12/CHAIR_12_Lift_Housing/Cylinder_367",
+        "/root/CHAIR_12/CHAIR_12_Base_Spoke_4/Cylinder_376",
+        "/root/CHAIR_12/CHAIR_12_Base_Spoke_1/Cylinder_370",
+        "/root/CHAIR_12/CHAIR_12_Back_Rail_1/Cylinder_365",
+        "/root/CHAIR_12/CHAIR_12_Caster_4/Cylinder_377",
+        "/root/CHAIR_12/CHAIR_12_Seat/Cube_322",
+        "/root/CHAIR_12/CHAIR_12_Arm_Post__1/Cylinder_378",
+        "/root/CHAIR_12/CHAIR_12_Arm_Pad_1/Cube_324",
+        "/root/CHAIR_12/CHAIR_12_Caster_3/Cylinder_375",
+        "/root/CHAIR_12/CHAIR_12_Arm_Pad__1/Cube_323",
+        "/root/CHAIR_12/CHAIR_12_Arm_Post_1/Cylinder_379",
+        "/root/CHAIR_12/CHAIR_12_Caster_1/Cylinder_371",
+        "/root/CHAIR_12/CHAIR_12_Back_Rail__1/Cylinder_364",
+        "/root/CHAIR_12/CHAIR_12_Base_Spoke_2/Cylinder_372"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          2.02533971055963,
+          2.544660461101747
+        ],
+        [
+          -4.4209999814629555,
+          -3.905100044353705
+        ],
+        [
+          -6.7396253411769715e-09,
+          0.8899999856948853
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5193207505421169,
+        0.5158999371092503,
+        0.8899999924345106
+      ],
+      "mesh_count": 20,
+      "collider_count": 20,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_13",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_13/CHAIR_13_Seat/Cube_325",
+        "/root/CHAIR_13/CHAIR_13_Foot_4/Cube_329",
+        "/root/CHAIR_13/CHAIR_13_Leg_3/Cylinder_384",
+        "/root/CHAIR_13/CHAIR_13_Backrest/CHAIR_13_Back",
+        "/root/CHAIR_13/CHAIR_13_Leg_4/Cylinder_385",
+        "/root/CHAIR_13/CHAIR_13_Foot_1/Cube_326",
+        "/root/CHAIR_13/CHAIR_13_Back_Rail__1/Cylinder_380",
+        "/root/CHAIR_13/CHAIR_13_Foot_2/Cube_327",
+        "/root/CHAIR_13/CHAIR_13_Leg_2/Cylinder_383",
+        "/root/CHAIR_13/CHAIR_13_Seat_Rail__1/Cylinder_386",
+        "/root/CHAIR_13/CHAIR_13_Back_Rail_1/Cylinder_381",
+        "/root/CHAIR_13/CHAIR_13_Leg_1/Cylinder_382",
+        "/root/CHAIR_13/CHAIR_13_Seat_Rail_1/Cylinder_387",
+        "/root/CHAIR_13/CHAIR_13_Foot_3/Cube_328"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.0202555725283797,
+          1.4744257097432534
+        ],
+        [
+          -4.113166946432061,
+          -3.7031450279086733
+        ],
+        [
+          0.0,
+          0.8600000143051147
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.45417013721487365,
+        0.410021918523388,
+        0.8600000143051147
+      ],
+      "mesh_count": 14,
+      "collider_count": 14,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CHAIR_14",
+      "category": "chair",
+      "motion": "static",
+      "components": [
+        "/root/CHAIR_14/CHAIR_14_Backrest/CHAIR_14_Back",
+        "/root/CHAIR_14/CHAIR_14_Seat_Rail__1/Cylinder_394",
+        "/root/CHAIR_14/CHAIR_14_Leg_3/Cylinder_392",
+        "/root/CHAIR_14/CHAIR_14_Leg_2/Cylinder_391",
+        "/root/CHAIR_14/CHAIR_14_Seat_Rail_1/Cylinder_395",
+        "/root/CHAIR_14/CHAIR_14_Seat/Cube_330",
+        "/root/CHAIR_14/CHAIR_14_Foot_3/Cube_333",
+        "/root/CHAIR_14/CHAIR_14_Foot_1/Cube_331",
+        "/root/CHAIR_14/CHAIR_14_Back_Rail_1/Cylinder_389",
+        "/root/CHAIR_14/CHAIR_14_Leg_4/Cylinder_393",
+        "/root/CHAIR_14/CHAIR_14_Leg_1/Cylinder_390",
+        "/root/CHAIR_14/CHAIR_14_Back_Rail__1/Cylinder_388",
+        "/root/CHAIR_14/CHAIR_14_Foot_4/Cube_334",
+        "/root/CHAIR_14/CHAIR_14_Foot_2/Cube_332"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.8689237092014521,
+          -1.4630884559931543
+        ],
+        [
+          3.046389126714516,
+          3.503913112543512
+        ],
+        [
+          0.0,
+          0.8700000047683716
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.40583525320829783,
+        0.45752398582899634,
+        0.8700000047683716
+      ],
+      "mesh_count": 14,
+      "collider_count": 14,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CUP_01",
+      "category": "cup",
+      "motion": "static",
+      "components": [
+        "/root/CUP_01/CUP_01_Hollow_Body/CUP_01_Hollow",
+        "/root/CUP_01/CUP_01_Handle/Torus"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.3540000580251217,
+          -2.2292500846087933
+        ],
+        [
+          0.3919999934732914,
+          0.4699999950826168
+        ],
+        [
+          0.800000011920929,
+          0.9090000092983246
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.12474997341632843,
+        0.07800000160932541,
+        0.10899999737739563
+      ],
+      "mesh_count": 2,
+      "collider_count": 2,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CUP_02",
+      "category": "cup",
+      "motion": "static",
+      "components": [
+        "/root/CUP_02/CUP_02_Hollow_Body/CUP_02_Hollow"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.305999979376793,
+          -3.2339999824762344
+        ],
+        [
+          1.54100002348423,
+          1.6130000203847885
+        ],
+        [
+          0.800000011920929,
+          0.8820000141859055
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.07199999690055847,
+        0.07199999690055847,
+        0.0820000022649765
+      ],
+      "mesh_count": 1,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CUP_03",
+      "category": "cup",
+      "motion": "static",
+      "components": [
+        "/root/CUP_03/CUP_03_Hollow_Body/CUP_03_Hollow",
+        "/root/CUP_03/CUP_03_Handle/Torus_001"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.4649999625980854,
+          -3.323000069707632
+        ],
+        [
+          0.08699999377131462,
+          0.18699999526143074
+        ],
+        [
+          0.800000011920929,
+          0.8900000154972076
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.14199989289045334,
+        0.10000000149011612,
+        0.09000000357627869
+      ],
+      "mesh_count": 2,
+      "collider_count": 2,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CUP_04",
+      "category": "cup",
+      "motion": "static",
+      "components": [
+        "/root/CUP_04/CUP_04_Hollow_Body/CUP_04_Hollow"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.338000066578388,
+          -2.272000066936016
+        ],
+        [
+          -2.0780000761151314,
+          -2.0120000764727592
+        ],
+        [
+          0.800000011920929,
+          0.9100000113248825
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.06599999964237213,
+        0.06599999964237213,
+        0.10999999940395355
+      ],
+      "mesh_count": 1,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CUP_05",
+      "category": "cup",
+      "motion": "static",
+      "components": [
+        "/root/CUP_05/CUP_05_Hollow_Body/CUP_05_Hollow"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.3700000010430813,
+          1.426000002771616
+        ],
+        [
+          -4.402000073343515,
+          -4.346000071614981
+        ],
+        [
+          0.7498846054077148,
+          0.9298846125602722
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.0560000017285347,
+        0.0560000017285347,
+        0.18000000715255737
+      ],
+      "mesh_count": 1,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "CUP_06",
+      "category": "cup",
+      "motion": "static",
+      "components": [
+        "/root/CUP_06/CUP_06_Hollow_Body/CUP_06_Hollow"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.07099999859929085,
+          -0.004999998956918716
+        ],
+        [
+          3.1270000860095024,
+          3.1930000856518745
+        ],
+        [
+          0.7345595359802246,
+          0.8165595382452011
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.06599999964237213,
+        0.06599999964237213,
+        0.0820000022649765
+      ],
+      "mesh_count": 1,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "DOOR_DOUBLE_FRAME",
+      "category": "door_frame",
+      "motion": "static",
+      "components": [
+        "/root/Doors/Frames/DOOR_DOUBLE_FRAME/LeftJamb",
+        "/root/Doors/Frames/DOOR_DOUBLE_FRAME/RightJamb",
+        "/root/Doors/Frames/DOOR_DOUBLE_FRAME/Lintel"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -4.541567325592041,
+          -2.7615673542022705
+        ],
+        [
+          3.7394356727600098,
+          3.9031858444213867
+        ],
+        [
+          0.0,
+          2.164065361022949
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.7799999713897705,
+        0.16375017166137695,
+        2.164065361022949
+      ],
+      "mesh_count": 3,
+      "collider_count": 3,
+      "physics_materials": [
+        "/root/Doors/PhysicsMaterial"
+      ],
+      "geometry_provenance": "Measured hole width; estimated height, panel thickness, mass and handing; see doors.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "DOOR_DOUBLE_LEFT_LEAF",
+      "category": "door_leaf",
+      "motion": "dynamic",
+      "components": [
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/Panel",
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/HandlePlateInside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/HandleLeverInside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/HandlePlateOutside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/HandleLeverOutside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/Hinge1",
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/Hinge2",
+        "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF/Hinge3"
+      ],
+      "mass_kg": 18.0,
+      "rigid_body_prim": "/root/Doors/Leaves/DOOR_DOUBLE_LEFT_LEAF",
+      "world_bounds_m": [
+        [
+          -4.527567377726487,
+          -3.6555673968446767
+        ],
+        [
+          3.663435581538984,
+          3.7754355849960533
+        ],
+        [
+          0.012000000104308128,
+          2.106065273284912
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.8719999808818102,
+        0.1120000034570694,
+        2.094065273180604
+      ],
+      "mesh_count": 8,
+      "collider_count": 1,
+      "physics_materials": [
+        "/root/Doors/PhysicsMaterial"
+      ],
+      "geometry_provenance": "Measured hole width; estimated height, panel thickness, mass and handing; see doors.json",
+      "mass_provenance": "estimated",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "DOOR_DOUBLE_RIGHT_LEAF",
+      "category": "door_leaf",
+      "motion": "dynamic",
+      "components": [
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/Panel",
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/HandlePlateInside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/HandleLeverInside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/HandlePlateOutside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/HandleLeverOutside",
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/Hinge1",
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/Hinge2",
+        "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF/Hinge3"
+      ],
+      "mass_kg": 18.0,
+      "rigid_body_prim": "/root/Doors/Leaves/DOOR_DOUBLE_RIGHT_LEAF",
+      "world_bounds_m": [
+        [
+          -3.64756735774403,
+          -2.7755673768622198
+        ],
+        [
+          3.663435581538984,
+          3.7754355849960533
+        ],
+        [
+          0.012000000104308128,
+          2.106065273284912
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.8719999808818102,
+        0.1120000034570694,
+        2.094065273180604
+      ],
+      "mesh_count": 8,
+      "collider_count": 1,
+      "physics_materials": [
+        "/root/Doors/PhysicsMaterial"
+      ],
+      "geometry_provenance": "Measured hole width; estimated height, panel thickness, mass and handing; see doors.json",
+      "mass_provenance": "estimated",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "DOOR_SINGLE_FRAME",
+      "category": "door_frame",
+      "motion": "static",
+      "components": [
+        "/root/Doors/Frames/DOOR_SINGLE_FRAME/LeftJamb",
+        "/root/Doors/Frames/DOOR_SINGLE_FRAME/RightJamb",
+        "/root/Doors/Frames/DOOR_SINGLE_FRAME/Lintel"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          2.1694588661193848,
+          3.2444589138031006
+        ],
+        [
+          3.7394356727600098,
+          3.9031858444213867
+        ],
+        [
+          0.0,
+          2.164065361022949
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.0750000476837158,
+        0.16375017166137695,
+        2.164065361022949
+      ],
+      "mesh_count": 3,
+      "collider_count": 3,
+      "physics_materials": [
+        "/root/Doors/PhysicsMaterial"
+      ],
+      "geometry_provenance": "Measured hole width; estimated height, panel thickness, mass and handing; see doors.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "DOOR_SINGLE_LEAF",
+      "category": "door_leaf",
+      "motion": "dynamic",
+      "components": [
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/Panel",
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/HandlePlateInside",
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/HandleLeverInside",
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/HandlePlateOutside",
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/HandleLeverOutside",
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/Hinge1",
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/Hinge2",
+        "/root/Doors/Leaves/DOOR_SINGLE_LEAF/Hinge3"
+      ],
+      "mass_kg": 22.0,
+      "rigid_body_prim": "/root/Doors/Leaves/DOOR_SINGLE_LEAF",
+      "world_bounds_m": [
+        [
+          2.225458908692264,
+          3.2304589057865374
+        ],
+        [
+          3.663435581538984,
+          3.7754355849960533
+        ],
+        [
+          0.012000000104308128,
+          2.106065273284912
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.0049999970942736,
+        0.1120000034570694,
+        2.094065273180604
+      ],
+      "mesh_count": 8,
+      "collider_count": 1,
+      "physics_materials": [
+        "/root/Doors/PhysicsMaterial"
+      ],
+      "geometry_provenance": "Measured hole width; estimated height, panel thickness, mass and handing; see doors.json",
+      "mass_provenance": "estimated",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "ELECTRICAL_BOX_01",
+      "category": "electrical_box",
+      "motion": "static",
+      "components": [
+        "/root/ELECTRICAL_BOX_01/ELECTRICAL_BOX_01_Case/Cube_202",
+        "/root/ELECTRICAL_BOX_01/ELECTRICAL_BOX_01_Warning_Bar/Cube_205",
+        "/root/ELECTRICAL_BOX_01/ELECTRICAL_BOX_01_Latch/Cube_204",
+        "/root/ELECTRICAL_BOX_01/ELECTRICAL_BOX_01_Warning/WarningTriangle",
+        "/root/ELECTRICAL_BOX_01/ELECTRICAL_BOX_01_Door/Cube_203"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          4.302461593411863,
+          4.423461724072695
+        ],
+        [
+          2.375000089406967,
+          2.925000101327896
+        ],
+        [
+          1.4799999594688416,
+          2.0799999833106995
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.12100013066083193,
+        0.550000011920929,
+        0.6000000238418579
+      ],
+      "mesh_count": 5,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "FIRE_BOX_01",
+      "category": "fire_safety_box",
+      "motion": "static",
+      "components": [
+        "/root/FIRE_BOX_01/FIRE_BOX_01_Front_Inset/Cube_197",
+        "/root/FIRE_BOX_01/FIRE_BOX_01_Handle/Cube_201",
+        "/root/FIRE_BOX_01/FIRE_BOX_01_Lower_Label/Cube_199",
+        "/root/FIRE_BOX_01/FIRE_BOX_01_Case/Cube_196",
+        "/root/FIRE_BOX_01/FIRE_BOX_01_Upper_Label/Cube_198",
+        "/root/FIRE_BOX_01/FIRE_BOX_01_Door_Seam/Cube_200"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.7150000035762787,
+          -2.2849999964237213
+        ],
+        [
+          3.4909355910494924,
+          3.744435541331768
+        ],
+        [
+          0.0,
+          0.5600000023841858
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.4300000071525574,
+        0.2534999502822757,
+        0.5600000023841858
+      ],
+      "mesh_count": 6,
+      "collider_count": 2,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "Floor_Main",
+      "category": "floor",
+      "motion": "static",
+      "components": [
+        "/root/Floor_Main/MetricSurvey_floor_001"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -4.758417129516602,
+          4.577211856842041
+        ],
+        [
+          -4.890056133270264,
+          3.898185968399048
+        ],
+        [
+          -0.11531265079975128,
+          0.0
+        ]
+      ],
+      "bounding_dimensions_m": [
+        9.335628986358643,
+        8.788242101669312,
+        0.11531265079975128
+      ],
+      "mesh_count": 1,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/Floor"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "KEYBOARD_01",
+      "category": "keyboard",
+      "motion": "static",
+      "components": [
+        "/root/KEYBOARD_01/KEYBOARD_01_Key_Row_2/Cube_279",
+        "/root/KEYBOARD_01/KEYBOARD_01_Key_Row_3/Cube_280",
+        "/root/KEYBOARD_01/KEYBOARD_01_Key_Row_1/Cube_278",
+        "/root/KEYBOARD_01/KEYBOARD_01_Deck/Cube_276",
+        "/root/KEYBOARD_01/KEYBOARD_01_Key_Row_0/Cube_277"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.5525000169873238,
+          -2.407500021159649
+        ],
+        [
+          0.8850000202655792,
+          1.3150000274181366
+        ],
+        [
+          0.8000000407919288,
+          0.818999984767288
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.14499999582767487,
+        0.4300000071525574,
+        0.0189999439753592
+      ],
+      "mesh_count": 5,
+      "collider_count": 5,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "KEYBOARD_02",
+      "category": "keyboard",
+      "motion": "static",
+      "components": [
+        "/root/KEYBOARD_02/KEYBOARD_02_Key_Row_2/Cube_284",
+        "/root/KEYBOARD_02/KEYBOARD_02_Key_Row_3/Cube_285",
+        "/root/KEYBOARD_02/KEYBOARD_02_Key_Row_1/Cube_283",
+        "/root/KEYBOARD_02/KEYBOARD_02_Deck/Cube_281",
+        "/root/KEYBOARD_02/KEYBOARD_02_Key_Row_0/Cube_282"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.53250003606081,
+          -2.3875000402331352
+        ],
+        [
+          -0.4350000023841858,
+          -0.0049999952316284015
+        ],
+        [
+          0.8000000407919288,
+          0.818999984767288
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.14499999582767487,
+        0.4300000071525574,
+        0.0189999439753592
+      ],
+      "mesh_count": 5,
+      "collider_count": 5,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "KEYBOARD_03",
+      "category": "keyboard",
+      "motion": "static",
+      "components": [
+        "/root/KEYBOARD_03/KEYBOARD_03_Key_Row_2/Cube_289",
+        "/root/KEYBOARD_03/KEYBOARD_03_Key_Row_0/Cube_287",
+        "/root/KEYBOARD_03/KEYBOARD_03_Deck/Cube_286",
+        "/root/KEYBOARD_03/KEYBOARD_03_Key_Row_3/Cube_290",
+        "/root/KEYBOARD_03/KEYBOARD_03_Key_Row_1/Cube_288"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.4625001028180122,
+          -3.3175001069903374
+        ],
+        [
+          -0.8750000298023224,
+          -0.445000022649765
+        ],
+        [
+          0.8000000407919288,
+          0.818999984767288
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.14499999582767487,
+        0.4300000071525574,
+        0.0189999439753592
+      ],
+      "mesh_count": 5,
+      "collider_count": 5,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "KEYBOARD_04",
+      "category": "keyboard",
+      "motion": "static",
+      "components": [
+        "/root/KEYBOARD_04/KEYBOARD_04_Key_Row_2/Cube_294",
+        "/root/KEYBOARD_04/KEYBOARD_04_Key_Row_0/Cube_292",
+        "/root/KEYBOARD_04/KEYBOARD_04_Deck/Cube_291",
+        "/root/KEYBOARD_04/KEYBOARD_04_Key_Row_1/Cube_293",
+        "/root/KEYBOARD_04/KEYBOARD_04_Key_Row_3/Cube_295"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          2.027499906718731,
+          2.172499902546406
+        ],
+        [
+          -4.325000137090683,
+          -3.8950001299381256
+        ],
+        [
+          0.7498846342787147,
+          0.7688845782540739
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.14499999582767487,
+        0.4300000071525574,
+        0.0189999439753592
+      ],
+      "mesh_count": 5,
+      "collider_count": 5,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "KEYBOARD_05",
+      "category": "keyboard",
+      "motion": "static",
+      "components": [
+        "/root/KEYBOARD_05/KEYBOARD_05_Key_Row_2/Cube_299",
+        "/root/KEYBOARD_05/KEYBOARD_05_Key_Row_3/Cube_300",
+        "/root/KEYBOARD_05/KEYBOARD_05_Key_Row_1/Cube_298",
+        "/root/KEYBOARD_05/KEYBOARD_05_Deck/Cube_296",
+        "/root/KEYBOARD_05/KEYBOARD_05_Key_Row_0/Cube_297"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.2374999448657036,
+          1.3824999406933784
+        ],
+        [
+          -3.3650000989437103,
+          -2.935000091791153
+        ],
+        [
+          0.7498846342787147,
+          0.7688845782540739
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.14499999582767487,
+        0.4300000071525574,
+        0.0189999439753592
+      ],
+      "mesh_count": 5,
+      "collider_count": 5,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "KEYBOARD_06",
+      "category": "keyboard",
+      "motion": "static",
+      "components": [
+        "/root/KEYBOARD_06/KEYBOARD_06_Key_Row_0/Cube_302",
+        "/root/KEYBOARD_06/KEYBOARD_06_Key_Row_1/Cube_303",
+        "/root/KEYBOARD_06/KEYBOARD_06_Deck/Cube_301",
+        "/root/KEYBOARD_06/KEYBOARD_06_Key_Row_2/Cube_304",
+        "/root/KEYBOARD_06/KEYBOARD_06_Key_Row_3/Cube_305"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.9050000011920929,
+          -0.4749999940395355
+        ],
+        [
+          3.027499906718731,
+          3.172499902546406
+        ],
+        [
+          0.7345595648512244,
+          0.7535595088265836
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.4300000071525574,
+        0.14499999582767487,
+        0.0189999439753592
+      ],
+      "mesh_count": 5,
+      "collider_count": 5,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "LAPTOP_01",
+      "category": "laptop",
+      "motion": "static",
+      "components": [
+        "/root/LAPTOP_01/LAPTOP_01_Base/Cube_262",
+        "/root/LAPTOP_01/LAPTOP_01_Display/Cube_265",
+        "/root/LAPTOP_01/LAPTOP_01_Screen/Cube_264",
+        "/root/LAPTOP_01/LAPTOP_01_Keys/Cube_263"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.2499999850988388,
+          1.5431908422159255
+        ],
+        [
+          -4.174999997019768,
+          -3.8250000029802322
+        ],
+        [
+          0.7498846212401986,
+          0.967229122061769
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.2931908571170867,
+        0.3499999940395355,
+        0.21734450082157042
+      ],
+      "mesh_count": 4,
+      "collider_count": 2,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "LAPTOP_02",
+      "category": "laptop",
+      "motion": "static",
+      "components": [
+        "/root/LAPTOP_02/LAPTOP_02_Base/Cube_310",
+        "/root/LAPTOP_02/LAPTOP_02_Screen/Cube_312",
+        "/root/LAPTOP_02/LAPTOP_02_Riser/Cube_309",
+        "/root/LAPTOP_02/LAPTOP_02_Display/Cube_313",
+        "/root/LAPTOP_02/LAPTOP_02_Keys/Cube_311"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.3478062838278637,
+          -3.0059404123209994
+        ],
+        [
+          -0.3553409055819594,
+          0.03427886629624207
+        ],
+        [
+          0.8000000305473804,
+          1.102344507117311
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.3418658715068643,
+        0.38961977187820146,
+        0.3023444765699306
+      ],
+      "mesh_count": 5,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_01",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_01/MONITOR_01_Screen_Back/Cube_206",
+        "/root/MONITOR_01/MONITOR_01_Stand/Cube_208",
+        "/root/MONITOR_01/MONITOR_01_Foot/Cube_209",
+        "/root/MONITOR_01/MONITOR_01_Display/Cube_207"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.780536913013655,
+          -2.6191038739995673
+        ],
+        [
+          0.84027466992329,
+          1.410878322325245
+        ],
+        [
+          0.7999999942258,
+          1.2382000982761383
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.16143303901408768,
+        0.570603652401955,
+        0.43820010405033827
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_02",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_02/MONITOR_02_Screen_Back/Cube_206",
+        "/root/MONITOR_02/MONITOR_02_Foot/Cube_209",
+        "/root/MONITOR_02/MONITOR_02_Stand/Cube_212",
+        "/root/MONITOR_02/MONITOR_02_Display/Cube_207"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.3663887908718326,
+          -3.207026254837489
+        ],
+        [
+          0.5545998090576483,
+          1.1252388483215023
+        ],
+        [
+          0.7999999942258,
+          1.1832000315189362
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.1593625360343438,
+        0.5706390392638541,
+        0.3832000372931361
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_03",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_03/MONITOR_03_Screen_Back/Cube_206",
+        "/root/MONITOR_03/MONITOR_03_Foot/Cube_209",
+        "/root/MONITOR_03/MONITOR_03_Display/Cube_207",
+        "/root/MONITOR_03/MONITOR_03_Stand/Cube_216"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.7246620715282552,
+          -2.5714862150796116
+        ],
+        [
+          -0.5050686627321003,
+          0.0652899175576924
+        ],
+        [
+          0.7999999942258,
+          1.2382000982761383
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.15317585644864362,
+        0.5703585802897927,
+        0.43820010405033827
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_04",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_04/MONITOR_04_Screen_Back/Cube_206",
+        "/root/MONITOR_04/MONITOR_04_Stand/Cube_220",
+        "/root/MONITOR_04/MONITOR_04_Display/Cube_207",
+        "/root/MONITOR_04/MONITOR_04_Foot/Cube_209"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.1669601231895474,
+          -3.013059800359183
+        ],
+        [
+          -0.9958978520810114,
+          -0.42547742257719173
+        ],
+        [
+          0.7999999942258,
+          1.2132000029087067
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.15390032283036437,
+        0.5704204295038198,
+        0.4132000086829066
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_06",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_06/MONITOR_06_Screen_Back/Cube_206",
+        "/root/MONITOR_06/MONITOR_06_Foot/Cube_209",
+        "/root/MONITOR_06/MONITOR_06_Stand/Cube_228",
+        "/root/MONITOR_06/MONITOR_06_Display/Cube_207"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.709999993443489,
+          -2.5599999874830246
+        ],
+        [
+          -2.1050000488758087,
+          -1.535000056028366
+        ],
+        [
+          0.7999999942258,
+          1.2331999838352203
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.15000000596046448,
+        0.5699999928474426,
+        0.4331999896094203
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_07",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_07/MONITOR_07_Screen_Back/Cube_206",
+        "/root/MONITOR_07/MONITOR_07_Foot/Cube_209",
+        "/root/MONITOR_07/MONITOR_07_Display/Cube_207",
+        "/root/MONITOR_07/MONITOR_07_Stand/Cube_232"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.1684960583552506,
+          -3.006666430603871
+        ],
+        [
+          -2.0042367611377974,
+          -1.4336475696117146
+        ],
+        [
+          0.7999999942258,
+          1.2082000076770782
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.16182962775137977,
+        0.5705891915260828,
+        0.4082000134512782
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_08",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_08/MONITOR_08_Screen_Back/Cube_206",
+        "/root/MONITOR_08/MONITOR_08_Display/Cube_207",
+        "/root/MONITOR_08/MONITOR_08_Foot/Cube_209",
+        "/root/MONITOR_08/MONITOR_08_Stand/Cube_236"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.1534153635201794,
+          -0.9754068255886816
+        ],
+        [
+          -4.120736099525172,
+          -3.553037189201634
+        ],
+        [
+          0.7421531500294805,
+          1.1711532175540924
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.17800853793149773,
+        0.5676989103235379,
+        0.42900006752461195
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_09",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_09/MONITOR_09_Screen_Back/Cube_206",
+        "/root/MONITOR_09/MONITOR_09_Foot/Cube_209",
+        "/root/MONITOR_09/MONITOR_09_Stand/Cube_240",
+        "/root/MONITOR_09/MONITOR_09_Display/Cube_207"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.8877634399033025,
+          -0.7097549019718046
+        ],
+        [
+          -4.143260694785792,
+          -3.5755617844622543
+        ],
+        [
+          0.7421531500294805,
+          1.1711532175540924
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.17800853793149796,
+        0.5676989103235379,
+        0.42900006752461195
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_10",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_10/MONITOR_10_Screen_Back/Cube_206",
+        "/root/MONITOR_10/MONITOR_10_Display/Cube_207",
+        "/root/MONITOR_10/MONITOR_10_Foot/Cube_209",
+        "/root/MONITOR_10/MONITOR_10_Stand/Cube_244"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.9503131933037444,
+          -0.7785494643297942
+        ],
+        [
+          -3.388066156421932,
+          -2.8186918627952227
+        ],
+        [
+          0.7421531500294805,
+          1.1611532270908356
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.1717637289739502,
+        0.5693742936267094,
+        0.4190000770613551
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_11",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_11/MONITOR_11_Screen_Back/Cube_206",
+        "/root/MONITOR_11/MONITOR_11_Foot/Cube_209",
+        "/root/MONITOR_11/MONITOR_11_Display/Cube_207",
+        "/root/MONITOR_11/MONITOR_11_Stand/Cube_248"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.7398431048808474,
+          1.9037446360459984
+        ],
+        [
+          -4.4169006259721115,
+          -3.8464279262739827
+        ],
+        [
+          0.7498845877125859,
+          1.1408846080303192
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.16390153116515105,
+        0.5704726996981289,
+        0.3910000203177333
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_12",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_12/MONITOR_12_Screen_Back/Cube_206",
+        "/root/MONITOR_12/MONITOR_12_Display/Cube_207",
+        "/root/MONITOR_12/MONITOR_12_Stand/Cube_252",
+        "/root/MONITOR_12/MONITOR_12_Foot/Cube_209"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.4872494860096745,
+          1.638001356166348
+        ],
+        [
+          -3.4350953864105995,
+          -2.8649977875701134
+        ],
+        [
+          0.7498845877125859,
+          1.165884643793106
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.15075187015667346,
+        0.5700975988404862,
+        0.41600005608052015
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_13",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_13/MONITOR_13_Screen_Back/Cube_206",
+        "/root/MONITOR_13/MONITOR_13_Foot/Cube_209",
+        "/root/MONITOR_13/MONITOR_13_Stand/Cube_256",
+        "/root/MONITOR_13/MONITOR_13_Display/Cube_207"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.8600000590085983,
+          2.010000064969063
+        ],
+        [
+          -3.2650000154972076,
+          -2.695000022649765
+        ],
+        [
+          0.7498845877125859,
+          1.165884643793106
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.15000000596046448,
+        0.5699999928474426,
+        0.41600005608052015
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MONITOR_14",
+      "category": "monitor",
+      "motion": "static",
+      "components": [
+        "/root/MONITOR_14/MONITOR_14_Screen_Back/Cube_206",
+        "/root/MONITOR_14/MONITOR_14_Display/Cube_207",
+        "/root/MONITOR_14/MONITOR_14_Foot/Cube_209",
+        "/root/MONITOR_14/MONITOR_14_Stand/Cube_260"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.9877357237589501,
+          -0.42003681728719244
+        ],
+        [
+          3.331738220406431,
+          3.5097467700249587
+        ],
+        [
+          0.7345595182850957,
+          1.2995595037937164
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5676989064717577,
+        0.17800854961852774,
+        0.5649999855086207
+      ],
+      "mesh_count": 4,
+      "collider_count": 3,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MOUSE_01",
+      "category": "computer_mouse",
+      "motion": "static",
+      "components": [
+        "/root/MOUSE_01/MOUSE_01_Shell/Sphere",
+        "/root/MOUSE_01/MOUSE_01_Wheel/Cube_306"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.3499999307096004,
+          -2.28999993391335
+        ],
+        [
+          0.7025000005960464,
+          0.7974999994039536
+        ],
+        [
+          0.800000011920929,
+          0.8350000120699406
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.05999999679625034,
+        0.0949999988079071,
+        0.03500000014901161
+      ],
+      "mesh_count": 2,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MOUSE_02",
+      "category": "computer_mouse",
+      "motion": "static",
+      "components": [
+        "/root/MOUSE_02/MOUSE_02_Shell/Sphere_001",
+        "/root/MOUSE_02/MOUSE_02_Wheel/Cube_307"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.510000016540289,
+          -2.4500000197440386
+        ],
+        [
+          -0.7775000184774399,
+          -0.6825000196695328
+        ],
+        [
+          0.800000011920929,
+          0.8350000120699406
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.05999999679625034,
+        0.0949999988079071,
+        0.03500000014901161
+      ],
+      "mesh_count": 2,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "MOUSE_03",
+      "category": "computer_mouse",
+      "motion": "static",
+      "components": [
+        "/root/MOUSE_03/MOUSE_03_Shell/Sphere_002",
+        "/root/MOUSE_03/MOUSE_03_Wheel/Cube_308"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.409999992698431,
+          -1.3499999959021807
+        ],
+        [
+          3.2724999338388443,
+          3.3674999326467514
+        ],
+        [
+          0.7206161022186279,
+          0.7556161023676395
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.05999999679625034,
+        0.0949999988079071,
+        0.03500000014901161
+      ],
+      "mesh_count": 2,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "PC_TOWER_01",
+      "category": "desktop_pc",
+      "motion": "static",
+      "components": [
+        "/root/PC_TOWER_01/PC_TOWER_01_Front/Cube_267",
+        "/root/PC_TOWER_01/PC_TOWER_01_Vent_0_2/Cube_270",
+        "/root/PC_TOWER_01/PC_TOWER_01_Vent_0_1/Cube_268",
+        "/root/PC_TOWER_01/PC_TOWER_01_Enclosure/Cube_266",
+        "/root/PC_TOWER_01/PC_TOWER_01_Vent_0_15/Cube_269"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.060000032186508,
+          -2.880000025033951
+        ],
+        [
+          1.2800000180723146,
+          1.5950000584125519
+        ],
+        [
+          0.800000011920929,
+          1.1700000166893005
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.18000000715255737,
+        0.3150000403402373,
+        0.3700000047683716
+      ],
+      "mesh_count": 5,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "PC_TOWER_02",
+      "category": "desktop_pc",
+      "motion": "static",
+      "components": [
+        "/root/PC_TOWER_02/PC_TOWER_02_Vent_0_15/Cube_274",
+        "/root/PC_TOWER_02/PC_TOWER_02_Front/Cube_272",
+        "/root/PC_TOWER_02/PC_TOWER_02_Enclosure/Cube_271",
+        "/root/PC_TOWER_02/PC_TOWER_02_Vent_0_2/Cube_275",
+        "/root/PC_TOWER_02/PC_TOWER_02_Vent_0_1/Cube_273"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -0.4150000140070915,
+          -0.24500001221895218
+        ],
+        [
+          3.2650000323774293,
+          3.510000102221966
+        ],
+        [
+          0.734559565782547,
+          1.184559553861618
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.17000000178813934,
+        0.24500006984453648,
+        0.44999998807907104
+      ],
+      "mesh_count": 5,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "RACK_01",
+      "category": "storage_rack",
+      "motion": "static",
+      "components": [
+        "/root/RACK_01/RACK_01_Vent_3/Cube_348",
+        "/root/RACK_01/RACK_01_Vent_0/Cube_345",
+        "/root/RACK_01/RACK_01_Vent_9/Cube_354",
+        "/root/RACK_01/RACK_01_Vent_4/Cube_349",
+        "/root/RACK_01/RACK_01_Vent_5/Cube_350",
+        "/root/RACK_01/RACK_01_Vent_10/Cube_355",
+        "/root/RACK_01/RACK_01_Vent_1/Cube_346",
+        "/root/RACK_01/RACK_01_Vent_6/Cube_351",
+        "/root/RACK_01/RACK_01_Vent_11/Cube_356",
+        "/root/RACK_01/RACK_01_Enclosure/Cube_343",
+        "/root/RACK_01/RACK_01_Vent_2/Cube_347",
+        "/root/RACK_01/RACK_01_Vent_7/Cube_352",
+        "/root/RACK_01/RACK_01_Handle/Cube_357",
+        "/root/RACK_01/RACK_01_Door/Cube_344",
+        "/root/RACK_01/RACK_01_Vent_8/Cube_353"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.4656430911272764,
+          4.423461586236954
+        ],
+        [
+          -1.300000011920929,
+          -0.10999995470046987
+        ],
+        [
+          0.0,
+          2.119999885559082
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.9578184951096773,
+        1.190000057220459,
+        2.119999885559082
+      ],
+      "mesh_count": 15,
+      "collider_count": 2,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "STORAGE_STAND_01",
+      "category": "storage_stand",
+      "motion": "static",
+      "components": [
+        "/root/STORAGE_STAND_01/STORAGE_STAND_01_Leg_2/Cube_382",
+        "/root/STORAGE_STAND_01/STORAGE_STAND_01_Leg_3/Cube_383",
+        "/root/STORAGE_STAND_01/STORAGE_STAND_01_Leg_1/Cube_381",
+        "/root/STORAGE_STAND_01/STORAGE_STAND_01_Top/Cube_379",
+        "/root/STORAGE_STAND_01/STORAGE_STAND_01_Leg_0/Cube_380"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.4299999475479126,
+          4.419999957084656
+        ],
+        [
+          -3.5,
+          -1.5
+        ],
+        [
+          0.0,
+          0.7400000263005495
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.9900000095367432,
+        2.0,
+        0.7400000263005495
+      ],
+      "mesh_count": 5,
+      "collider_count": 5,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_01",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Leg_02_Cube/Cube_003",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Drawer_Front_1/Cube_215",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_End_Panel/Cube_213",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Rear_Panel/Cube_214",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Frame_X1/Cube_033",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Frame_Y1/Cube_031",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Leg_01_Cube/Cube_002",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Drawer_Front_2/Cube_217",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Top_Cube/Cube_001",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Leg_04_Cube/Cube_005",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Frame_X2/Cube_034",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Pedestal_Plinth/Cube_211",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Frame_Y2/Cube_032",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Leg_03_Cube/Cube_004",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Pedestal_Volume/Cube_210",
+        "/root/TABLE_GROUP_6/TABLE_01/Table_01_Drawer_Front_3/Cube_218"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.8870672583580017,
+          -2.142067015171051
+        ],
+        [
+          0.36673086881637573,
+          1.7667308449745178
+        ],
+        [
+          0.0,
+          0.8000000230967999
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.7450002431869507,
+        1.399999976158142,
+        0.8000000230967999
+      ],
+      "mesh_count": 16,
+      "collider_count": 13,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "surveyed tabletop footprint/height; supports and hidden internals approximated",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_02",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Leg_01_Cube/Cube_006",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Pedestal_Plinth/Cube_221",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Leg_03_Cube/Cube_008",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Frame_X1/Cube_037",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Frame_X2/Cube_038",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Top_Cube/Cube_010",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Drawer_Front_1/Cube_224",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Frame_Y1/Cube_035",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Pedestal_Volume/Cube_219",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Drawer_Front_3/Cube_226",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Leg_02_Cube/Cube_007",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Leg_04_Cube/Cube_009",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_End_Panel/Cube_222",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Drawer_Front_2/Cube_225",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Rear_Panel/Cube_223",
+        "/root/TABLE_GROUP_6/TABLE_02/Table_02_Frame_Y2/Cube_036"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.632067382335663,
+          -2.8870670767500997
+        ],
+        [
+          0.36673086881637573,
+          1.7667308449745178
+        ],
+        [
+          0.0,
+          0.8000000230967999
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.7450003055855632,
+        1.399999976158142,
+        0.8000000230967999
+      ],
+      "mesh_count": 16,
+      "collider_count": 13,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "surveyed tabletop footprint/height; supports and hidden internals approximated",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_03",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Leg_03_Cube/Cube_013",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Frame_X1/Cube_041",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Frame_X2/Cube_042",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Leg_04_Cube/Cube_014",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Pedestal_Volume/Cube_227",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Frame_Y2/Cube_040",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_End_Panel/Cube_230",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Leg_01_Cube/Cube_011",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Drawer_Front_1/Cube_233",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Drawer_Front_3/Cube_235",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Top_Cube/Cube_015",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Leg_02_Cube/Cube_012",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Drawer_Front_2/Cube_234",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Pedestal_Plinth/Cube_229",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Rear_Panel/Cube_231",
+        "/root/TABLE_GROUP_6/TABLE_03/Table_03_Frame_Y1/Cube_039"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.8870672583580017,
+          -2.142067015171051
+        ],
+        [
+          -1.0332691669464111,
+          0.3667309284210205
+        ],
+        [
+          0.0,
+          0.8000000230967999
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.7450002431869507,
+        1.4000000953674316,
+        0.8000000230967999
+      ],
+      "mesh_count": 16,
+      "collider_count": 13,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "surveyed tabletop footprint/height; supports and hidden internals approximated",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_04",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Leg_01_Cube/Cube_016",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Frame_X2/Cube_046",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Top_Cube/Cube_020",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_End_Panel/Cube_239",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Frame_Y1/Cube_043",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Pedestal_Volume/Cube_237",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Frame_Y2/Cube_044",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Leg_02_Cube/Cube_017",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Leg_03_Cube/Cube_018",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Drawer_Front_1/Cube_242",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Drawer_Front_3/Cube_245",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Frame_X1/Cube_045",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Rear_Panel/Cube_241",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Leg_04_Cube/Cube_019",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Drawer_Front_2/Cube_243",
+        "/root/TABLE_GROUP_6/TABLE_04/Table_04_Pedestal_Plinth/Cube_238"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.632067382335663,
+          -2.8870670767500997
+        ],
+        [
+          -1.0332691669464111,
+          0.3667309284210205
+        ],
+        [
+          0.0,
+          0.8000000230967999
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.7450003055855632,
+        1.4000000953674316,
+        0.8000000230967999
+      ],
+      "mesh_count": 16,
+      "collider_count": 13,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "surveyed tabletop footprint/height; supports and hidden internals approximated",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_05",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Frame_X1/Cube_049",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Leg_04_Cube/Cube_024",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Drawer_Front_3/Cube_254",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Top_Cube/Cube_025",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Frame_X2/Cube_050",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Leg_03_Cube/Cube_023",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Drawer_Front_2/Cube_253",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Rear_Panel/Cube_250",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Pedestal_Volume/Cube_246",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Leg_01_Cube/Cube_021",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Drawer_Front_1/Cube_251",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Pedestal_Plinth/Cube_247",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Leg_02_Cube/Cube_022",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Frame_Y1/Cube_047",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_End_Panel/Cube_249",
+        "/root/TABLE_GROUP_6/TABLE_05/Table_05_Frame_Y2/Cube_048"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.8870672583580017,
+          -2.142067015171051
+        ],
+        [
+          -2.4332690238952637,
+          -1.033268928527832
+        ],
+        [
+          0.0,
+          0.8000000230967999
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.7450002431869507,
+        1.4000000953674316,
+        0.8000000230967999
+      ],
+      "mesh_count": 16,
+      "collider_count": 13,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "surveyed tabletop footprint/height; supports and hidden internals approximated",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_06",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Leg_03_Cube/Cube_028",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_End_Panel/Cube_258",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Drawer_Front_3/Cube_385",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Leg_02_Cube/Cube_027",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Frame_X2/Cube_054",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Drawer_Front_2/Cube_384",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Leg_04_Cube/Cube_029",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Frame_Y2/Cube_052",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Leg_01_Cube/Cube_026",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Pedestal_Plinth/Cube_257",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Top_Cube/Cube_030",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Drawer_Front_1/Cube_261",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Frame_X1/Cube_053",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Frame_Y1/Cube_051",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Rear_Panel/Cube_259",
+        "/root/TABLE_GROUP_6/TABLE_06/Table_06_Pedestal_Volume/Cube_255"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.632067382335663,
+          -2.8870670767500997
+        ],
+        [
+          -2.4332690238952637,
+          -1.033268928527832
+        ],
+        [
+          0.0,
+          0.8000000230967999
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.7450003055855632,
+        1.4000000953674316,
+        0.8000000230967999
+      ],
+      "mesh_count": 16,
+      "collider_count": 13,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "surveyed tabletop footprint/height; supports and hidden internals approximated",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_07",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_07/Table_07_Leg_02_Cube/Cube_057",
+        "/root/TABLE_07/Table_07_Frame_X2/Cube_063",
+        "/root/TABLE_07/Table_07_Frame_X1/Cube_062",
+        "/root/TABLE_07/Table_07_Top_Cube/Cube_055",
+        "/root/TABLE_07/Table_07_Frame_Y1/Cube_060",
+        "/root/TABLE_07/Table_07_Frame_Y2/Cube_061",
+        "/root/TABLE_07/Table_07_Leg_03_Cube/Cube_058",
+        "/root/TABLE_07/Table_07_Leg_04_Cube/Cube_059",
+        "/root/TABLE_07/Table_07_Leg_01_Cube/Cube_056"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.60999995470047,
+          -0.30000001192092896
+        ],
+        [
+          -4.460000097751617,
+          -3.4850000739097595
+        ],
+        [
+          0.0,
+          0.7421531844884157
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.309999942779541,
+        0.9750000238418579,
+        0.7421531844884157
+      ],
+      "mesh_count": 9,
+      "collider_count": 9,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_08",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_08/Table_08_Top_Cube/Cube_064",
+        "/root/TABLE_08/Table_08_Leg_04_Cube/Cube_068",
+        "/root/TABLE_08/Table_08_Frame_Y1/Cube_069",
+        "/root/TABLE_08/Table_08_Leg_01_Cube/Cube_065",
+        "/root/TABLE_08/Table_08_Leg_03_Cube/Cube_067",
+        "/root/TABLE_08/Table_08_Frame_X2/Cube_072",
+        "/root/TABLE_08/Table_08_Frame_Y2/Cube_070",
+        "/root/TABLE_08/Table_08_Leg_02_Cube/Cube_066",
+        "/root/TABLE_08/Table_08_Frame_X1/Cube_071"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.60999995470047,
+          -0.30000001192092896
+        ],
+        [
+          -3.48499995470047,
+          -2.509999930858612
+        ],
+        [
+          0.0,
+          0.7421531844884157
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.309999942779541,
+        0.9750000238418579,
+        0.7421531844884157
+      ],
+      "mesh_count": 9,
+      "collider_count": 9,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_09",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_09/Table_09_Leg_03_Cube/Cube_076",
+        "/root/TABLE_09/Table_09_Frame_Y1/Cube_078",
+        "/root/TABLE_09/Table_09_Top_Cube/Cube_073",
+        "/root/TABLE_09/Table_09_Frame_X2/Cube_081",
+        "/root/TABLE_09/Table_09_Leg_02_Cube/Cube_075",
+        "/root/TABLE_09/Table_09_Leg_04_Cube/Cube_077",
+        "/root/TABLE_09/Table_09_Frame_Y2/Cube_079",
+        "/root/TABLE_09/Table_09_Frame_X1/Cube_080",
+        "/root/TABLE_09/Table_09_Leg_01_Cube/Cube_074"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.0800000429153442,
+          2.3300000429153442
+        ],
+        [
+          -4.429999977350235,
+          -3.4650000035762787
+        ],
+        [
+          0.0,
+          0.7498846184462309
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.25,
+        0.9649999737739563,
+        0.7498846184462309
+      ],
+      "mesh_count": 9,
+      "collider_count": 9,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_10",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_10/Table_10_Leg_01_Cube/Cube_083",
+        "/root/TABLE_10/Table_10_Leg_03_Cube/Cube_085",
+        "/root/TABLE_10/Table_10_Frame_Y1/Cube_087",
+        "/root/TABLE_10/Table_10_Top_Cube/Cube_082",
+        "/root/TABLE_10/Table_10_Frame_X1/Cube_089",
+        "/root/TABLE_10/Table_10_Frame_Y2/Cube_088",
+        "/root/TABLE_10/Table_10_Leg_04_Cube/Cube_086",
+        "/root/TABLE_10/Table_10_Frame_X2/Cube_090",
+        "/root/TABLE_10/Table_10_Leg_02_Cube/Cube_084"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          1.0800000429153442,
+          2.3300000429153442
+        ],
+        [
+          -3.4650000631809235,
+          -2.500000089406967
+        ],
+        [
+          0.0,
+          0.7498846184462309
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.25,
+        0.9649999737739563,
+        0.7498846184462309
+      ],
+      "mesh_count": 9,
+      "collider_count": 9,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_11",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_11/Table_11_Leg_03_Cube/Cube_094",
+        "/root/TABLE_11/Table_11_Frame_Y1/Cube_096",
+        "/root/TABLE_11/Table_11_Frame_X2/Cube_099",
+        "/root/TABLE_11/Table_11_Frame_X1/Cube_098",
+        "/root/TABLE_11/Table_11_Leg_04_Cube/Cube_095",
+        "/root/TABLE_11/Table_11_Top_Cube/Cube_091",
+        "/root/TABLE_11/Table_11_Frame_Y2/Cube_097",
+        "/root/TABLE_11/Table_11_Leg_02_Cube/Cube_093",
+        "/root/TABLE_11/Table_11_Leg_01_Cube/Cube_092"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -2.049999952316284,
+          -1.0299999713897705
+        ],
+        [
+          3.1400000751018524,
+          3.720000058412552
+        ],
+        [
+          0.0,
+          0.7206161599606276
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.0199999809265137,
+        0.5799999833106995,
+        0.7206161599606276
+      ],
+      "mesh_count": 9,
+      "collider_count": 9,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_12",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_12/Table_12_Leg_02_Cube/Cube_102",
+        "/root/TABLE_12/Table_12_Frame_X2/Cube_108",
+        "/root/TABLE_12/Table_12_Frame_Y2/Cube_106",
+        "/root/TABLE_12/Table_12_Frame_X1/Cube_107",
+        "/root/TABLE_12/Table_12_Top_Cube/Cube_100",
+        "/root/TABLE_12/Table_12_Frame_Y1/Cube_105",
+        "/root/TABLE_12/Table_12_Leg_04_Cube/Cube_104",
+        "/root/TABLE_12/Table_12_Leg_01_Cube/Cube_101",
+        "/root/TABLE_12/Table_12_Leg_03_Cube/Cube_103"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -1.030000016093254,
+          0.5500000268220901
+        ],
+        [
+          2.8700000643730164,
+          3.7200000882148743
+        ],
+        [
+          0.0,
+          0.7345595415681601
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.5800000429153442,
+        0.8500000238418579,
+        0.7345595415681601
+      ],
+      "mesh_count": 9,
+      "collider_count": 9,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "TABLE_13",
+      "category": "table",
+      "motion": "static",
+      "components": [
+        "/root/TABLE_13/Table_13_Leg_01_Cube/Cube_338",
+        "/root/TABLE_13/Table_13_Top_Cube/Cube_342",
+        "/root/TABLE_13/Table_13_Frame_Y2/Cube_337",
+        "/root/TABLE_13/Table_13_Leg_04_Cube/Cube_341",
+        "/root/TABLE_13/Table_13_Leg_02_Cube/Cube_339",
+        "/root/TABLE_13/Table_13_Frame_Y1/Cube_336",
+        "/root/TABLE_13/Table_13_Frame_X1/Cube_314",
+        "/root/TABLE_13/Table_13_Frame_X2/Cube_335",
+        "/root/TABLE_13/Table_13_Leg_03_Cube/Cube_340"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          -3.3399999141693115,
+          -2.319999933242798
+        ],
+        [
+          1.7967309653759003,
+          2.3767309486865997
+        ],
+        [
+          0.0,
+          0.7780000139027834
+        ]
+      ],
+      "bounding_dimensions_m": [
+        1.0199999809265137,
+        0.5799999833106995,
+        0.7780000139027834
+      ],
+      "mesh_count": 9,
+      "collider_count": 9,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "YELLOW_BOX_01",
+      "category": "cardboard_box",
+      "motion": "static",
+      "components": [
+        "/root/YELLOW_BOX_01/YELLOW_BOX_01_Body/Cube_367",
+        "/root/YELLOW_BOX_01/YELLOW_BOX_01_Top_Tape/Cube_368",
+        "/root/YELLOW_BOX_01/YELLOW_BOX_01_Front_Tape/Cube_369"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.900000214576721,
+          4.410000205039978
+        ],
+        [
+          -3.4717499561375007,
+          -2.9799998998641968
+        ],
+        [
+          0.7400000393390656,
+          1.441549951559864
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5099999904632568,
+        0.4917500562733039,
+        0.7015499122207984
+      ],
+      "mesh_count": 3,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "YELLOW_BOX_02",
+      "category": "cardboard_box",
+      "motion": "static",
+      "components": [
+        "/root/YELLOW_BOX_02/YELLOW_BOX_02_Body/Cube_370",
+        "/root/YELLOW_BOX_02/YELLOW_BOX_02_Front_Tape/Cube_372",
+        "/root/YELLOW_BOX_02/YELLOW_BOX_02_Top_Tape/Cube_371"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.6500000953674316,
+          4.150000095367432
+        ],
+        [
+          -2.951749975210987,
+          -2.4700000435113907
+        ],
+        [
+          0.739999994635582,
+          1.0115500040119514
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5,
+        0.48174993169959635,
+        0.2715500093763694
+      ],
+      "mesh_count": 3,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "YELLOW_BOX_03",
+      "category": "cardboard_box",
+      "motion": "static",
+      "components": [
+        "/root/YELLOW_BOX_03/YELLOW_BOX_03_Body/Cube_373",
+        "/root/YELLOW_BOX_03/YELLOW_BOX_03_Front_Tape/Cube_375",
+        "/root/YELLOW_BOX_03/YELLOW_BOX_03_Top_Tape/Cube_374"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.590000033378601,
+          4.120000004768372
+        ],
+        [
+          -2.451749975210987,
+          -2.129999965429306
+        ],
+        [
+          0.7400000169873238,
+          0.971550042158924
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.5299999713897705,
+        0.321750009781681,
+        0.23155002517160028
+      ],
+      "mesh_count": 3,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    },
+    {
+      "id": "YELLOW_BOX_04",
+      "category": "cardboard_box",
+      "motion": "static",
+      "components": [
+        "/root/YELLOW_BOX_04/YELLOW_BOX_04_Body/Cube_376",
+        "/root/YELLOW_BOX_04/YELLOW_BOX_04_Front_Tape/Cube_378",
+        "/root/YELLOW_BOX_04/YELLOW_BOX_04_Top_Tape/Cube_377"
+      ],
+      "mass_kg": null,
+      "world_bounds_m": [
+        [
+          3.609999895095825,
+          4.359999895095825
+        ],
+        [
+          -2.1117500610416755,
+          -1.5500000417232513
+        ],
+        [
+          0.7400000095367432,
+          1.1115500278538093
+        ]
+      ],
+      "bounding_dimensions_m": [
+        0.75,
+        0.5617500193184242,
+        0.37155001831706613
+      ],
+      "mesh_count": 3,
+      "collider_count": 1,
+      "physics_materials": [
+        "/PhysicsMaterials/FixedFurniture"
+      ],
+      "geometry_provenance": "point-fitted and/or inferred; see dimensions.json",
+      "mass_provenance": "not applicable to fixed body",
+      "component_semantics": "custom class and instance metadata; no semantic camera integration"
+    }
+  ]
+}

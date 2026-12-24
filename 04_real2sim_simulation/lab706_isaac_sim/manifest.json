@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "id": "706scenes",
+  "version": "1.1.0",
+  "title": "706 room - surveyed basic physics scene",
+  "created_date": "2026-10-30",
+  "entrypoint_type": "OpenUSD",
+  "files": {
+    "entrypoint": "scene.usdc",
+    "objects": "config/objects.json",
+    "components": "config/components.json",
+    "physics": "config/physics.json",
+    "initial_state": "config/initial_state.json",
+    "cameras": "config/cameras.json",
+    "dimensions": "config/dimensions.json",
+    "appearance": "config/appearance.json",
+    "doors": "config/doors.json"
+  },
+  "requirements": {
+    "isaac_sim": "5.1.x (validated: 5.1.0 binary distribution)",
+    "python": "Isaac Sim bundled Python 3.11",
+    "launcher_os": "Linux x86_64",
+    "isaac_lab_required": false,
+    "original_point_cloud_required": false
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "time": "s",
+    "up_axis": "Z",
+    "quaternion_order": "wxyz"
+  },
+  "runtime_output_policy": "Outputs go outside package unless an explicit output directory is supplied.",
+  "scope": "Basic physical scene with three articulated pushable door leaves and repeatable reset; not a robot task or semantic camera dataset.",
+  "previous_id": "706_scene",
+  "previous_version": "1.0.2"
+}

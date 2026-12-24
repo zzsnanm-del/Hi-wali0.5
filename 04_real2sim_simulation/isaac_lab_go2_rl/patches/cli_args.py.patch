@@ -1,0 +1,11 @@
+--- a/scripts/rsl_rl/cli_args.py
++++ b/scripts/rsl_rl/cli_args.py
+@@ -73,6 +73,8 @@
+         if args_cli.seed == -1:
+             args_cli.seed = random.randint(0, 10000)
+         agent_cfg.seed = args_cli.seed
++    if args_cli.experiment_name is not None:
++        agent_cfg.experiment_name = args_cli.experiment_name
+     if args_cli.resume is not None:
+         agent_cfg.resume = args_cli.resume
+     if args_cli.load_run is not None:

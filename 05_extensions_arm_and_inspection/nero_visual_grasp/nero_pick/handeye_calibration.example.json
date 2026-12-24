@@ -1,0 +1,24 @@
+{
+  "_comment": "Synthetic Eye-to-Hand calibration format template matching nero_pick/main.py::load_calibration(). Replace with real site calibration before any hardware run.",
+  "example_only": true,
+  "hardware_verified": false,
+  "final_refit_all_55_poses": {
+    "T_base_ext": [
+      [0.0, -1.0, 0.0, -0.65],
+      [-1.0, 0.0, 0.0, -0.15],
+      [0.0, 0.0, -1.0, 0.55],
+      [0.0, 0.0, 0.0, 1.0]
+    ]
+  },
+  "intrinsics_verified": {
+    "external": {
+      "wh": [1280, 720],
+      "K": [
+        [900.0, 0.0, 640.0],
+        [0.0, 900.0, 360.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "dist": [0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  }
+}

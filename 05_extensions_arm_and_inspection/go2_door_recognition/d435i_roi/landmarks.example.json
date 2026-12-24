@@ -1,0 +1,24 @@
+{
+  "_comment": "Synthetic format template matching d435i_roi/prepare.py. Each entry under groups is [first_x, second_x, bottom_y] in 256x144 reference pixels; list length must match each group's image count in splits.csv.",
+  "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "groups": {
+    "single/closed": [
+      [112, 114, 128]
+    ],
+    "single/ajar": [
+      [110, 118, 128]
+    ],
+    "single/open": [
+      [88, 168, 128]
+    ],
+    "double/closed": [
+      [126, 128, 128]
+    ],
+    "double/ajar": [
+      [122, 134, 128]
+    ],
+    "double/open": [
+      [76, 180, 128]
+    ]
+  }
+}
